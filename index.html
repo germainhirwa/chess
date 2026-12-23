@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Learn chess</title>
-<meta name="claude:search" content="A chess game that teaches beginners how to play. Short lessons cover each piece, check, checkmate, castling and en passant, then players face the computer or a friend on the same device. A coach explains why a move is not allowed, marks where the piece can go and warns before mistakes. The move markers can be turned off for practice. Two players can enter their names and keep score, and captures and checkmates play sounds and burst into confetti. The text can switch between English and Kinyarwanda. Bright yellow page with a teal board. Also called a chess trainer or chess tutor.">
+<meta name="claude:search" content="A chess game that teaches beginners how to play. Short lessons cover each piece, check, checkmate, castling and en passant, then players face the computer or a friend on the same device. A coach explains why a move is not allowed, marks where the piece can go and warns before mistakes. The move markers can be turned off for practice. A board set-up quiz asks players to place all 32 pieces on their starting squares. Two players can enter their names and keep score, and captures and checkmates play sounds and burst into confetti. The text can switch between English and Kinyarwanda. Bright yellow page with a teal board. Also called a chess trainer or chess tutor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -33,7 +33,7 @@ button[aria-pressed=true],button.main{background:var(--ink);color:#fff}
 <style>
 header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:1120px;margin:auto;padding:14px 16px 10px}
 h1{font-size:clamp(30px,4.5vw,44px);line-height:1;font-weight:800}
-#tabs{display:flex;gap:6px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
 #lang{display:flex;margin-right:auto}#lang button{font-size:15px;padding:6px 12px;min-height:44px}#lang button:first-child{border-radius:12px 0 0 12px}#lang button:last-child{border-radius:0 12px 12px 0;margin-left:-2px}
 @media(max-width:560px){#tabs{width:100%}#lang{margin:0}#lang button{padding:6px 8px;font-size:14px}:lang(rw) #tabs button{white-space:normal}#tabs button{flex:1 1 auto;padding:6px 4px;font-size:15px;white-space:nowrap}}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1120px;margin:auto;padding:0 16px 28px}
@@ -71,7 +71,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1120px;
 @media(min-width:860px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}#frame{max-width:min(100%,calc(100vh - 110px));min-width:420px}}
 @media(max-width:560px){header{gap:8px 10px;padding-inline:14px}h1{font-size:28px}#tabs [data-m=learn]{flex:0 0 auto;padding-inline:8px}}
 </style>
-<header><h1 data-rw="Iga Chess">Learn chess</h1><div id="lang" role="group" aria-label="Language / Ururimi"><button type="button" data-g="en" lang="en">English</button><button type="button" data-g="rw" lang="rw">Kinyarwanda</button></div><nav id="tabs" aria-label="What to do"><button type="button" data-m="learn" data-rw="Amasomo">Lessons</button><button type="button" data-m="cpu" data-rw="Kina na mudasobwa">Play the computer</button><button type="button" data-m="two" data-rw="Abakinnyi babiri">Two players</button></nav></header>
+<header><h1 data-rw="Iga Chess">Learn chess</h1><div id="lang" role="group" aria-label="Language / Ururimi"><button type="button" data-g="en" lang="en">English</button><button type="button" data-g="rw" lang="rw">Kinyarwanda</button></div><nav id="tabs" aria-label="What to do"><button type="button" data-m="learn" data-rw="Amasomo">Lessons</button><button type="button" data-m="arrange" data-rw="Tegura ikibaho">Set up the board</button><button type="button" data-m="cpu" data-rw="Kina na mudasobwa">Play the computer</button><button type="button" data-m="two" data-rw="Abakinnyi babiri">Two players</button></nav></header>
 <main id="play">
 <div id="frame"><div id="in"><div id="board" role="group" aria-label="Chess board"></div><div id="win" hidden></div><svg id="arrow" viewBox="0 0 80 80" fill="none" aria-hidden="true"></svg></div></div>
 <div id="side">
@@ -110,6 +110,13 @@ body.full #say{min-height:0}body.full #coach{padding:10px 14px;grid-template-col
 @keyframes rise{20%{transform:translate(-50%,-90%) scale(1.25)}to{transform:translate(-50%,-190%);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}
 </style>
 <section id="lessons"></section>
+<style>
+#arr h2{font-size:22px;line-height:1.2;margin-bottom:8px}#arr p{font-size:15px;font-weight:700;margin:10px 0 4px}
+#arr .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}#arr .stats span{background:#ffe08a;border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700;display:grid}#arr .stats b{font:800 24px/1.1 "Baloo 2",sans-serif}
+#arr .tray{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:1px;margin-bottom:4px;max-width:520px}#arr .tray .pc{width:100%;height:auto}#arr .tray .gone{opacity:.18}#arr .tray .now{background:var(--wh);border-radius:8px;box-shadow:0 0 0 3px #ffb300}
+#win .st{width:clamp(40px,9vw,60px);fill:#e2d6b0;stroke:var(--ink);stroke-width:2.500;stroke-linejoin:round}#win .st.on{fill:#ffb300}#win .rec{font-weight:800;color:#12705f}
+</style>
+<section id="arr" hidden></section>
 <section id="setup"><div id="lvl"><h2 data-rw="Mudasobwa ikine ku ruhe rwego?">How strong is the computer?</h2><div><button type="button" data-v="easy" data-rw="Yoroshye">Easy</button><button type="button" data-v="medium" data-rw="Iringaniye">Medium</button><button type="button" data-v="hard" data-rw="Ikomeye">Hard</button></div></div>
 <div id="names"><h2 data-rw="Amazina y’abakinnyi">Player names</h2>
 <label class="nm"><svg class="pc W" viewBox="0 0 40 40" aria-hidden="true"><use href="#g-k"/></svg><input id="nw" maxlength="20" autocomplete="off" aria-label="White player name / Izina ry’umweru"></label>
@@ -384,12 +391,51 @@ $('fs').onclick=async()=>{if(full){const x=document.exitFullscreen||document.web
 const fsOut=()=>{if(real&&!(document.fullscreenElement||document.webkitFullscreenElement))setFull(false)};
 document.addEventListener('fullscreenchange',fsOut);document.addEventListener('webkitfullscreenchange',fsOut);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!real)setFull(false)});
+// ---- Set up the board: a quiz that asks for the 32 pieces in random order ----
+const HOME=parse(START).b,STAR='M20 4l4.8 10.2 11.2 1.5-8.2 7.7 2 11.1L20 29l-9.8 5.5 2-11.1L4 15.7l11.2-1.5z';let A=null,tick1=0;
+const pieceName=p=>{const k=low(p),w=isW(p);return[`the ${w?'white':'black'} ${NAME[k]}`,`${RN[k]} ${k==='n'?'y’':'w’'}${w?'umweru':'umukara'}`]};
+const mmss=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`,want=()=>A.bag[0],spots=p=>[...Array(64).keys()].filter(s=>HOME[s]===p&&!G.b[s]);
+const PRAISE=[['Yes! That’s right.','Yego! Ni byo.'],['Perfect!','Ni byiza cyane!'],['Exactly!','Ni byo rwose!'],['Great job!','Wakoze neza!']];
+function face(p){const f=document.querySelector('#coach>.face');f.setAttribute('class','face pc '+(isW(p)?'W':'B'));f.querySelector('use').setAttribute('href','#g-'+low(p))}
+function arrRule(p){const k=low(p),w=isW(p),pr=w?2:7,q=w?['light','ryera']:['dark','ryijimye'];return{
+  p:[`Pawns stand in a line on row ${pr}, in front of the other pieces.`,`Abasirikare bahagarara ku murongo wa ${pr}, imbere y’ibindi bikinisho.`],
+  r:['Rooks go in the corners, like towers on a castle wall.','Iminara ijya mu nguni, nk’iminara y’urukuta rw’ingoro.'],
+  n:['Knights go next to the rooks.','Amafarashi ajya iruhande rw’iminara.'],
+  b:['Bishops go next to the knights.','Ba musenyeri bajya iruhande rw’amafarashi.'],
+  q:[`The queen goes on her own color. The ${w?'white':'black'} queen stands on the ${q[0]} square d${w?1:8}.`,`Umwamikazi ajya ku ibara rye. Umwamikazi w’${w?'umweru':'umukara'} ahagarara ku mwanya w’ibara ${q[1]} wa d${w?1:8}.`],
+  k:[`The king stands next to the queen, on e${w?1:8}.`,`Umwami ahagarara iruhande rw’umwamikazi, kuri e${w?1:8}.`]}[k]}
+function arrWhy(p,s){const w=isW(p),r=rk(s)+1,pr=w?2:7,br=w?1:8;
+  if(G.b[s])return['That square already has a piece.','Uwo mwanya usanzwe uriho igikinisho.'];
+  if(r!==pr&&r!==br)return w?['White pieces start on rows 1 and 2, nearest the White player.','Ibikinisho by’umweru bitangirira ku murongo wa 1 n’uwa 2, hafi y’umukinnyi w’umweru.']:['Black pieces start on rows 7 and 8, nearest the Black player.','Ibikinisho by’umukara bitangirira ku murongo wa 7 n’uwa 8, hafi y’umukinnyi w’umukara.'];
+  if(low(p)!=='p'&&r===pr)return[`Only pawns go on row ${pr}. The other pieces stand behind them on row ${br}.`,`Abasirikare bonyine ni bo bajya ku murongo wa ${pr}. Ibindi bikinisho bihagarara inyuma yabo ku murongo wa ${br}.`];
+  return arrRule(p)}
+function arrStart(){reset();clearInterval(tick1);flip=false;G=parse('8/8/8/8/8/8/8/8 w - - 0 1');const bag=HOME.filter(Boolean);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}
+  A={bag,miss:0,tries:0,t0:0,secs:0,done:false};tick1=setInterval(arrClock,1000);base();arrAsk(null,1);draw()}
+function arrClock(){if(!A||A.done||!A.t0||S.mode!=='arrange')return;A.secs=Math.round((Date.now()-A.t0)/1000);const e=$('atime');if(e)e.textContent=mmss(A.secs)}
+function arrAsk(pr,first){const p=want(),n=pieceName(p);marks={};A.tries=0;face(p);
+  say(pr?[`${pr[0]} Now place ${n[0]}.`,`${pr[1]} Noneho shyira ${n[1]}.`]:[`Place ${n[0]}`,`Shyira ${n[1]}`],first?['Every piece has its own starting square. Tap the square where this one goes.','Buri gikinisho gifite umwanya gitangiriraho. Kanda ku mwanya iki kijyaho.']:['Tap the square where it starts the game.','Kanda ku mwanya gitangiriraho umukino.'],pr?'yes':'')}
+function arrTap(s){if(!A||A.done)return;const p=want();if(!A.t0)A.t0=Date.now();focusSq=s;
+  if(HOME[s]===p&&!G.b[s]){G.b[s]=p;A.bag.shift();last={f:s,t:s};sfx('star');const r=cell(s).getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,18,.7);
+    if(!A.bag.length)return arrDone();arrAsk(PRAISE[Math.random()*4|0]);return draw()}
+  A.miss++;A.tries++;sfx('no');const w=arrWhy(p,s),n=pieceName(p);marks={[s]:'bad'};if(A.tries>=2)for(const x of spots(p))marks[x]='dot';
+  say([`Not there. ${w[0]}`,`Aho si ho. ${w[1]}`],A.tries>=2?['Look for the marks on the board.','Reba ibimenyetso ku kibaho.']:[`Try again to place ${n[0]}.`,`Ongera ugerageze gushyira ${n[1]}.`],'no');draw();cell(s).classList.add('shake')}
+function arrHint(){if(!A||A.done)return;const p=want(),n=pieceName(p);marks={};for(const x of spots(p))marks[x]='dot';say([`${Cap(n[0])} goes on a marked square.`,`${up(n[1])} ajya ku mwanya uriho ikimenyetso.`],arrRule(p),'yes');draw()}
+function arrDone(){A.done=true;clearInterval(tick1);A.secs=Math.max(1,Math.round((Date.now()-A.t0)/1000));const rec=!S.bestArr||A.secs<S.bestArr;if(rec)S.bestArr=A.secs;save();face('N');
+  winBox={arr:1,stars:A.miss<=2?3:A.miss<=6?2:1,secs:A.secs,miss:A.miss,rec};say(['The board is ready!','Ikibaho kiriteguye!'],['White and Black are set up, just like at the start of a real game.','Umweru n’umukara biteguye, nk’uko bigenda mu ntangiriro z’umukino nyawo.'],'yes');marks={};
+  setTimeout(()=>{sfx('win');party()},250);draw()}
+function arrCard(wb){const b=winBox,st=[0,1,2].map(i=>`<svg class="st${i<b.stars?' on':''}" viewBox="0 0 40 40" aria-hidden="true"><path d="${STAR}"/></svg>`).join('');
+  wb.innerHTML=`<div class="card"><div class="kg" role="img" aria-label="${b.stars} / 3">${st}</div><b>${T(['The board is ready!','Ikibaho kiriteguye!'])}</b><span>${T([`Time ${mmss(b.secs)} · Mistakes ${b.miss}`,`Igihe ${mmss(b.secs)} · Amakosa ${b.miss}`])}</span><span class="rec">${b.rec?T(['New best time!','Igihe cyiza gishya!']):T([`Best time: ${mmss(S.bestArr)}`,`Igihe cyiza: ${mmss(S.bestArr)}`])}</span><div><button type="button" id="again" class="main">${T(['Do it again','Ongera ubikore'])}</button><button type="button" id="look">${T(['Play a game','Kina umukino'])}</button></div></div>`;
+  $('again').onclick=arrStart;$('look').onclick=()=>open('cpu')}
+function arrStats(){if(!A)return;const left={};for(const p of A.bag)left[p]=(left[p]||0)+1;const now=A.done?'':want();
+  const row=c=>[['k',1],['q',1],['r',2],['b',2],['n',2],['p',8]].map(([k,n])=>{const p=c==='w'?k.toUpperCase():k,r=left[p]||0;let o='';for(let i=0;i<n;i++){const gone=i<n-r;o+=svg(p,gone?'gone':p===now&&i===n-r?'now':'')}return o}).join('');
+  $('arr').innerHTML=`<h2>${T(['Set up the board','Tegura ikibaho'])}</h2><div class="stats"><span>${T(['Time','Igihe'])}<b id="atime">${mmss(A.secs)}</b></span><span>${T(['Placed','Byashyizweho'])}<b>${32-A.bag.length}/32</b></span><span>${T(['Mistakes','Amakosa'])}<b>${A.miss}</b></span>${S.bestArr?`<span>${T(['Best','Icyiza'])}<b>${mmss(S.bestArr)}</b></span>`:''}</div><p>${T(['Pieces still to place','Ibikinisho bitarashyirwaho'])}</p><div class="tray">${row('w')}</div><div class="tray">${row('b')}</div>`}
 function panel(){fsLabel();sndLabel();
-  const wb=$('win');wb.hidden=!winBox;if(winBox){const k=winBox.w==='d'?svg('K')+svg('k'):svg(winBox.w==='w'?'K':'k');wb.innerHTML=`<div class="card"><div class="kg">${k}</div><b>${T(winBox.h)}</b><span>${T(winBox.t)}</span><div><button type="button" id="again" class="main">${T(['Play again','Ongera ukine'])}</button><button type="button" id="look">${T(['Look at the board','Reba ikibaho'])}</button></div></div>`;$('again').onclick=newGame;$('look').onclick=()=>{winBox=null;draw()}}
+  const wb=$('win');wb.hidden=!winBox;if(winBox&&winBox.arr)arrCard(wb);else if(winBox){const k=winBox.w==='d'?svg('K')+svg('k'):svg(winBox.w==='w'?'K':'k');wb.innerHTML=`<div class="card"><div class="kg">${k}</div><b>${T(winBox.h)}</b><span>${T(winBox.t)}</span><div><button type="button" id="again" class="main">${T(['Play again','Ongera ukine'])}</button><button type="button" id="look">${T(['Look at the board','Reba ikibaho'])}</button></div></div>`;$('again').onclick=newGame;$('look').onclick=()=>{winBox=null;draw()}}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
-  const L=S.mode==='learn';$('lessons').hidden=!L;$('setup').hidden=L;$('lvl').hidden=S.mode!=='cpu';
+  const L=S.mode==='learn',AR=S.mode==='arrange';$('lessons').hidden=!L;$('setup').hidden=L||AR;$('arr').hidden=!AR;$('lvl').hidden=S.mode!=='cpu';
   if(L){$('lessons').innerHTML=`<h2>${T(['Lessons','Amasomo'])}</h2><ol>`+LESSONS.map((l,i)=>`<li><button type="button" data-l="${i}" ${i===S.les?'aria-current="true"':''}>${svg(l.p.toUpperCase())}<span>${T(l.n)}<small>${T(S.done.includes(i)?['Done','Ryarangiye']:l.s)}</small></span>${S.done.includes(i)?'<svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>':''}</button></li>`).join('')+'</ol>';
     $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.les=+b.dataset.l;S.step=0;lesson();if(innerWidth<860)$('play').scrollIntoView({block:'start'})}}}
+  else if(AR)arrStats();
   else{const lost=c=>{const n={p:8,n:2,b:2,r:2,q:1},o=[];for(const k of'qrbnp'){const have=G.b.filter(x=>x===(c==='w'?k.toUpperCase():k)).length;for(let i=have;i<n[k];i++)o.push(svg(c==='w'?k.toUpperCase():k))}return o.join('')||`<em>${T(['nothing yet','nta kirimo'])}</em>`};
     const won=c=>{const n={p:8,n:2,b:2,r:2,q:1};let s=0;for(const k of'qrbnp')s+=Math.max(0,n[k]-G.b.filter(x=>x===(c==='w'?k.toUpperCase():k)).length)*PTS[k];return s},cap=(c,x)=>`<p>${T([`${WN(c)} has captured`,`Ibyo ${RW(c)} yariye`])}<b class="pt">${won(x)}</b></p><div>${lost(x)}</div>`;
     $('taken').innerHTML=cap('w','b')+cap('b','w');
@@ -409,7 +455,7 @@ function movable(){marks={};for(const m of legal(G))marks[m.f]='glow'}
 function stuck(s){const p=G.b[s],k=low(p),chk=inCheck(G);movable();sel=s;marks[s]='bad';
   const why=pseudo(G).some(m=>m.f===s)?['If it moved, your king would be open to attack.',`${up(sb(k))}ramutse ${sb(k)}havuye, umwami wawe yaterwa.`]:k==='k'?['Every square around him is blocked or attacked.','Imyanya yose imukikije irafunze cyangwa iraterwa.']:['Other pieces are blocking its way.','Ibindi bikinisho bifunze inzira.'];
   say(chk?[`That ${NAME[k]} can’t help your king`,`${up(RT[k])} nt${sb(k)}shobora gukiza umwami`]:[`This ${NAME[k]} can’t move right now`,`${up(RT[k])} nt${sb(k)}shobora kwimuka ubu`],chk?['You are in check. Use one of the glowing pieces to save the king.','Uri muri check. Koresha kimwe mu bikinisho byaka kugira ngo ukize umwami.']:[why[0]+' Try one of the glowing pieces.',why[1]+' Gerageza kimwe mu bikinisho byaka.'],'no')}
-function tap(s){if(busy||over||solved||pending)return;const p=G.b[s];
+function tap(s){if(S.mode==='arrange')return arrTap(s);if(busy||over||solved||pending)return;const p=G.b[s];
   if(sel<0){if(!p){movable();say(['That square is empty','Uwo mwanya nta kintu kiriho'],['Tap one of the glowing pieces to see where it can go.','Kanda kimwe mu bikinisho byaka urebe aho cyajya.'],'no');return draw()}
     if(side(p)!==G.t){movable();say([`That is a ${WHO[side(p)].toLowerCase()} piece`,`Icyo ni igikinisho cy’${WR[side(p)].toLowerCase()}`],[`It’s ${WN(G.t)}’s turn. Tap a glowing piece.`,`Ubu hatahiwe ${RW(G.t)}. Kanda igikinisho cyaka.`],'no');return draw()}return pick(s)}
   if(s===sel){sel=-1;marks={};arrow=null;say(S.mode==='learn'?cur().say:['Choose a piece to move','Hitamo igikinisho wimura'],S.mode==='learn'?cur().tip||'':['Think about what your opponent wants to do next.','Tekereza icyo uwo muhanganye ashaka gukora.']);return draw()}
@@ -453,7 +499,7 @@ function reason(m,v){const k=low(G.b[m.f]),g=parse(fen(G)),me=G.t,home=me==='w'?
   return k==='p'?['It is a safe pawn move that gains space.','Ni intambwe yizewe y’umusirikare yongera umwanya wawe.']:[`It puts your ${NAME[k]} on a better square.`,`Bishyira ${yo(k)} ahantu heza kurushaho.`]}
 function hint(m,v){if(!m){const L=scoreAll(G,3,900);m=L[0].m;v=L[0].v}sel=m.f;show(m.f);arrow=[m.f,m.t];say([`Try the ${at(G,m.f)} to ${sq(m.t)}`,`Gerageza kwimurira ${rat(G.b,m.f)} kuri ${sq(m.t)}`],reason(m,v),'yes');base();draw()}
 // ---- Playing a game ----
-function base(){actions(S.mode==='learn'?[['hint',['Show me','Nyereka'],lessonHint],['again',['Start again','Ongera utangire'],lesson]]:[['hint',['Give me a hint','Mpa inama'],()=>{if(!busy&&!over)hint()},'main'],['undo',['Undo','Subira inyuma'],undo],['new',['New game','Umukino mushya'],newGame],['turn',['Turn board','Hindukiza ikibaho'],()=>{flip=!flip;draw()}]])}
+function base(){actions(S.mode==='arrange'?[['ahint',['Show me','Nyereka'],arrHint,'main'],['again',['Start again','Ongera utangire'],arrStart]]:S.mode==='learn'?[['hint',['Show me','Nyereka'],lessonHint],['again',['Start again','Ongera utangire'],lesson]]:[['hint',['Give me a hint','Mpa inama'],()=>{if(!busy&&!over)hint()},'main'],['undo',['Undo','Subira inyuma'],undo],['new',['New game','Umukino mushya'],newGame],['turn',['Turn board','Hindukiza ikibaho'],()=>{flip=!flip;draw()}]])}
 function store(){S.games[S.mode]={f:fen(G),h:hist.slice(-60),last};save()}
 function ended(fresh){const none=!legal(G).length,reps=hist.filter(h=>h.k===posKey(G)).length;let h='',t='';
   if(none&&inCheck(G)){const w=WN(opp(G.t));h=[`Checkmate! ${S.mode==='cpu'?(G.t==='b'?'You win!':'The computer wins.'):w+' wins!'}`,`Checkmate! ${S.mode==='cpu'?(G.t==='b'?'Watsinze!':'Mudasobwa iratsinze.'):RW(opp(G.t))+' aratsinze!'}`];t=S.mode==='cpu'&&G.t==='w'?['Every player loses many games while learning. Press Undo to go back and try another way.','Umukinnyi wese atsindwa kenshi akiga. Kanda Subira inyuma ugerageze ubundi buryo.']:['The king is attacked and has no way out.','Umwami yatewe kandi nta ho yahungira.']}
@@ -488,7 +534,7 @@ function reply(){if(S.mode!=='cpu')return;const m=cpuMove(G,S.level),k=low(G.b[m
 function undo(){if(busy||pending||!hist.length)return;let h=hist.pop();if(S.mode==='cpu')while(h.f.split(' ')[1]!=='w'&&hist.length)h=hist.pop();G=parse(h.f);last=h.last;over=false;winBox=null;sel=-1;marks={};arrow=null;say(['OK, we went back.','Sawa, twasubiye inyuma.'],['Think again and try another move.','Ongera utekereze ugerageze indi ntambwe.']);store();base();draw()}
 function newGame(){clearTimeout(timer);G=parse(START);hist=[];reset();store();base();turnTalk(S.mode==='cpu'?['New game. You play White, so you go first.','Umukino mushya. Ukina n’umweru, ni wowe ubanza.']:pn('w')?[`New game. ${WN('w')} plays White and goes first.`,`Umukino mushya. ${RW('w')} afite umweru, ni we ubanza.`]:['New game. White goes first.','Umukino mushya. Umweru ni wo ubanza.']);draw()}
 function reset(){winBox=null;sel=-1;marks={};arrow=null;last=null;busy=0;over=false;pending=null;solved=false;stars=[];focusSq=12}
-function open(mode){clearTimeout(timer);S.mode=mode;reset();flip=false;if(mode==='learn')return lesson();
+function open(mode){clearTimeout(timer);clearInterval(tick1);A=null;face('N');S.mode=mode;reset();flip=false;if(mode==='arrange')return arrStart();if(mode==='learn')return lesson();
   const o=S.games[mode];if(!o)return newGame();G=parse(o.f);hist=o.h||[];last=o.last;base();save();
   if(!ended()){if(mode==='cpu'&&G.t==='b'){busy=1;say(['The computer is thinking…','Mudasobwa iratekereza…']);timer=setTimeout(reply,450)}else turnTalk(hist.length?['Welcome back. Your game is still here.','Murakaza neza. Umukino wawe uracyahari.']:['White goes first.','Umweru ni wo ubanza.'])}draw()}
 // ---- Lessons ----
@@ -524,7 +570,7 @@ function lessonHint(){if(busy||solved)return;const c=cur(),L=legal(G);let m;
   if(m){sel=m.f;show(m.f);arrow=[m.f,m.t];say([`Move the ${at(G,m.f)} to ${sq(m.t)}`,`Imurira ${rat(G.b,m.f)} kuri ${sq(m.t)}`],how(low(G.b[m.f])),'yes');draw()}}
 // ---- Touch, mouse and keyboard ----
 let drag=null,skip=false;
-board.addEventListener('pointerdown',e=>{const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button)return;drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}});
+board.addEventListener('pointerdown',e=>{const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button||S.mode==='arrange')return;drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
   drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-62%)`});
 const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.g)return;dragged=true;d.g.remove();skip=true;setTimeout(()=>skip=false,60);cell(d.s).classList.remove('lift');if(e.type==='pointercancel')return;
