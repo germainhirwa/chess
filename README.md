@@ -8,5 +8,6 @@ A chess game that teaches beginners how to play, in English and Kinyarwanda.
 - **Play the computer:** easy, medium or hard.
 - **Two players:** take turns on the same phone or computer.
 - **Coach:** explains why a move isn't allowed, shows where the piece can go instead, and warns before a mistake.
+- **Fun extras:** player names and a running score, sounds, confetti and "+points" on every capture, a winner screen, and a full-screen mode.
 
 It's one HTML file with no build step and no dependencies. Progress is saved in the browser on each device.
