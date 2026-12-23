@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Learn chess</title>
-<meta name="claude:search" content="A chess game that teaches beginners how to play. Short lessons cover each piece, check, checkmate, castling and en passant, then players face the computer or a friend on the same device. A coach explains why a move is not allowed, marks where the piece can go and warns before mistakes. The text can switch between English and Kinyarwanda. Bright yellow page with a teal board. Also called a chess trainer or chess tutor.">
+<meta name="claude:search" content="A chess game that teaches beginners how to play. Short lessons cover each piece, check, checkmate, castling and en passant, then players face the computer or a friend on the same device. A coach explains why a move is not allowed, marks where the piece can go and warns before mistakes. The move markers can be turned off for practice. The text can switch between English and Kinyarwanda. Bright yellow page with a teal board. Also called a chess trainer or chess tutor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -80,12 +80,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1120px;
 .ok{width:20px;flex:none;fill:none;stroke:#12705f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 #setup{display:grid;gap:14px}
 #lvl div{display:flex;gap:6px}#lvl button{flex:1}
-#setup label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}#warn{width:24px;height:24px;accent-color:var(--ink);flex:none}
+#setup label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}#warn,#dots{width:24px;height:24px;accent-color:var(--ink);flex:none}
 #taken{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px}#taken div{display:flex;flex-wrap:wrap;min-height:28px;align-items:center}#taken .pc{width:26px;margin-right:-6px}
 #taken em{font-style:normal}
 </style>
 <section id="lessons"></section>
 <section id="setup"><div id="lvl"><h2 data-rw="Mudasobwa ikine ku ruhe rwego?">How strong is the computer?</h2><div><button type="button" data-v="easy" data-rw="Yoroshye">Easy</button><button type="button" data-v="medium" data-rw="Iringaniye">Medium</button><button type="button" data-v="hard" data-rw="Ikomeye">Hard</button></div></div>
+<label><input type="checkbox" id="dots"><span data-rw="Erekana aho ibikinisho bishobora kujya">Show where pieces can go</span></label>
 <label><input type="checkbox" id="warn"><span data-rw="Mburira mbere yo gukora ikosa">Warn me before I make a mistake</span></label><div id="taken"></div></section>
 </div></main>
 <style>
@@ -276,9 +277,10 @@ const $=id=>document.getElementById(id),Cap=s=>s[0].toUpperCase()+s.slice(1),WHO
 const svg=(p,c='')=>`<svg class="pc ${isW(p)?'W':'B'} ${c}" viewBox="0 0 40 40" aria-hidden="true"><use href="#g-${low(p)}"/></svg>`;
 const at=(g,s)=>`${NAME[low(g.b[s])]} on ${sq(s)}`;
 const KEY='learn-chess-v1';
-let S={lang:/^rw/i.test(navigator.language||'')?'rw':'en',mode:'learn',les:0,step:0,done:[],level:'easy',coach:true,games:{}};
+let S={lang:/^rw/i.test(navigator.language||'')?'rw':'en',mode:'learn',les:0,step:0,done:[],level:'easy',coach:true,dots:true,games:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const hot=window.claude?.hot;if(hot?.data?.mode)Object.assign(S,hot.data);hot?.snapshot?.(()=>S);
+const dots=()=>S.mode==='learn'||S.dots!==false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let G,hist=[],sel=-1,marks={},arrow=null,last=null,stars=[],flip=false,busy=0,over=false,pending=null,solved=false,focusSq=12,says='',timer=0;
 // ---- Drawing ----
@@ -312,14 +314,14 @@ function panel(){
     $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.les=+b.dataset.l;S.step=0;lesson();if(innerWidth<860)$('play').scrollIntoView({block:'start'})}}}
   else{const lost=c=>{const n={p:8,n:2,b:2,r:2,q:1},o=[];for(const k of'qrbnp'){const have=G.b.filter(x=>x===(c==='w'?k.toUpperCase():k)).length;for(let i=have;i<n[k];i++)o.push(svg(c==='w'?k.toUpperCase():k))}return o.join('')||`<em>${T(['nothing yet','nta kirimo'])}</em>`};
     $('taken').innerHTML=`<p>${T(['White has captured','Ibyo Umweru yariye'])}</p><div>${lost('b')}</div><p>${T(['Black has captured','Ibyo Umukara yariye'])}</p><div>${lost('w')}</div>`;
-    document.querySelectorAll('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.level));$('warn').checked=S.coach}}
+    document.querySelectorAll('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.level));$('warn').checked=S.coach;$('dots').checked=S.dots!==false}}
 // ---- Choosing a piece and trying a move ----
 const listR=l=>listSq(l).replace(' or ',' cyangwa ');
 const listSq=l=>{const a=[...new Set(l.map(m=>sq(m.t)))];return a.length<2?a[0]:a.slice(0,-1).join(', ')+' or '+a.at(-1)};
 function moves(s){return legal(G).filter(m=>m.f===s)}
-function show(s,cls={}){marks={};for(const m of moves(s))marks[m.t]=m.c?'cap':'dot';for(const k in cls)marks[k]=(marks[k]||'')+' '+cls[k]}
+function show(s,cls={}){marks={};if(dots())for(const m of moves(s))marks[m.t]=m.c?'cap':'dot';for(const k in cls)marks[k]=(marks[k]||'')+' '+cls[k]}
 function pick(s){sel=s;focusSq=s;arrow=null;const p=G.b[s],l=moves(s);show(s);const k=low(p);
-  if(l.length)say([`${Cap(NAME[k])}${PTS[k]?` (${PTS[k]} point${PTS[k]>1?'s':''})`:''}`,`${Cap(RN[k])}${PTS[k]?PTS[k]>1?` (amanota ${PTS[k]})`:' (inota 1)':''}`],[HOW[k]+(S.mode==='learn'?'':` From here it can go to ${l.length>6?'any marked square':listSq(l)}.`),HOWR[k]+(S.mode==='learn'?'':` Ubu ${sb(k)}shobora kujya ${l.length>6?'ku mwanya wose uriho ikimenyetso':'kuri '+listR(l)}.`)]);
+  if(l.length)say([`${Cap(NAME[k])}${PTS[k]?` (${PTS[k]} point${PTS[k]>1?'s':''})`:''}`,`${Cap(RN[k])}${PTS[k]?PTS[k]>1?` (amanota ${PTS[k]})`:' (inota 1)':''}`],[HOW[k]+(!dots()?'':` From here it can go to ${l.length>6?'any marked square':listSq(l)}.`),HOWR[k]+(!dots()?'':` Ubu ${sb(k)}shobora kujya ${l.length>6?'ku mwanya wose uriho ikimenyetso':'kuri '+listR(l)}.`)]);
   else stuck(s);draw()}
 function movable(){marks={};for(const m of legal(G))marks[m.f]='glow'}
 function stuck(s){const p=G.b[s],k=low(p),chk=inCheck(G);movable();sel=s;marks[s]='bad';
@@ -333,7 +335,7 @@ function tap(s){if(busy||over||solved||pending)return;const p=G.b[s];
 function go(f,t){const l=moves(f).filter(m=>m.t===t);
   if(!l.length){const w=whyNot(G,f,t),ok=moves(f),n=NAME[low(G.b[f])];sel=f;const c={[t]:'bad'};for(const x of w.marks)if(x!==t)c[x]='why';show(f,c);arrow=null;
     if(!ok.length){movable();marks[t]='bad';for(const x of w.marks)if(x!==t)marks[x]='why'}
-    const kk=low(G.b[f]);say([`Not there. ${w.why}`,`Aho ntibishoboka. ${w.rw}`],ok.length?[`Instead, this ${n} can go to ${listSq(ok)}. Look for the marks on the board.`,`Ahubwo, ${RT[kk]} ${sb(kk)}shobora kujya kuri ${listR(ok)}. Reba ibimenyetso ku kibaho.`]:[`This ${n} can’t move at all right now. Try a glowing piece.`,`${up(RT[kk])} nt${sb(kk)}shobora kwimuka na gato ubu. Gerageza igikinisho cyaka.`],'no');
+    const kk=low(G.b[f]);say([`Not there. ${w.why}`,`Aho ntibishoboka. ${w.rw}`],ok.length&&!dots()?['Try another square for it, or pick a different piece.','Gerageza undi mwanya, cyangwa uhitemo ikindi gikinisho.']:ok.length?[`Instead, this ${n} can go to ${listSq(ok)}. Look for the marks on the board.`,`Ahubwo, ${RT[kk]} ${sb(kk)}shobora kujya kuri ${listR(ok)}. Reba ibimenyetso ku kibaho.`]:[`This ${n} can’t move at all right now. Try a glowing piece.`,`${up(RT[kk])} nt${sb(kk)}shobora kwimuka na gato ubu. Gerageza igikinisho cyaka.`],'no');
     draw();const b=cell(t);b.classList.add('shake');return}
   if(l.length>1)return promote(l);attempt(l[0])}
 function promote(l){busy=1;say(['Your pawn made it! What should it become?','Umusirikare wawe yagezeyo! Ahinduke iki?'],['The queen is the strongest, so most players choose her.','Umwamikazi ni we ukomeye cyane, ni yo mpamvu benshi ari we bahitamo.'],'yes');
@@ -447,6 +449,7 @@ board.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],
 $('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==S.mode)open(b.dataset.m)};
 $('lvl').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.level=b.dataset.v;save();panel()}};
 $('warn').onchange=e=>{S.coach=e.target.checked;save()};
+$('dots').onchange=e=>{S.dots=e.target.checked;save();if(sel>=0&&!pending)pick(sel);else draw()};
 $('lang').onclick=e=>{const b=e.target.closest('[data-g]');if(b)speak(b.dataset.g)};
 open(S.mode);speak(S.lang);
 }</script>
