@@ -75,8 +75,20 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1120px;
 <main id="play">
 <div id="frame"><div id="in"><div id="board" role="group" aria-label="Chess board"></div><svg id="arrow" viewBox="0 0 80 80" fill="none" aria-hidden="true"></svg></div></div>
 <div id="side">
+<div id="bar"><button type="button" id="fs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsi" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span></span></button></div>
 <section id="coach" aria-label="Coach"><svg class="face pc W" viewBox="0 0 40 40" aria-hidden="true"><use href="#g-n"/></svg><div id="say" aria-live="polite"></div><div id="acts"></div></section>
 <style>
+#bar{display:flex;justify-content:flex-end}
+#fs{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:16px}#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+body.full{overflow:hidden}
+body.full main{position:fixed;inset:0;z-index:5;max-width:none;margin:0;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:auto}
+body.full #frame{width:min(100%,calc(100dvh - 250px));min-width:0;max-width:none;margin:0;flex:none}
+body.full #side{width:min(100%,640px);max-width:none;margin:0;gap:8px;order:-1}
+body.full #lessons,body.full #setup{display:none!important}
+body.full #say{min-height:0}body.full #coach{padding:10px 14px;grid-template-columns:44px minmax(0,1fr)}body.full #coach>.face{width:44px;height:44px}
+@media (min-aspect-ratio:5/4){body.full main{flex-direction:row;gap:20px}body.full #frame{width:min(calc(100dvh - 24px),calc(100vw - 360px))}body.full #side{order:0;width:min(380px,36vw);max-height:100%;overflow:auto}}
+@media (max-aspect-ratio:5/4){body.full #side{order:2}}
+@media (max-height:500px){body.full #fs{min-height:40px;padding:4px 10px}body.full #say b{font-size:17px}body.full #say span{font-size:15px}body.full #acts button{min-height:40px;padding:4px 10px;font-size:15px}}
 #lessons h2,#setup h2{font-size:22px;line-height:1.2;margin-bottom:6px}
 #lessons ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #lessons button{width:100%;height:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:6px 10px;border-color:transparent;background:#ffe08a}
@@ -312,7 +324,15 @@ function speak(l){S.lang=l;save();document.documentElement.lang=l;document.title
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===l));
   $('ref').innerHTML=['p','n','b','r','q','k'].map(k=>`<li>${svg(k.toUpperCase())}<div><h3>${Cap(T(nm2(k)))}</h3><b>${PTS[k]?pts(k):T(['Lose him, lose the game','Iyo umubuze, uratsindwa'])}</b><p>${T(how(k))}</p></div></li>`).join('');drawSay();drawActs();draw()}
 const pts=k=>T([PTS[k]+' point'+(PTS[k]>1?'s':''),PTS[k]>1?'amanota '+PTS[k]:'inota 1']);
-function panel(){
+let full=false,real=false;
+function fsLabel(){$('fs').querySelector('span').textContent=T(full?['Exit full screen','Va kuri ecran yose']:['Full screen','Ecran yose']);$('fs').setAttribute('aria-pressed',full);$('fsi').setAttribute('d',full?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}
+function setFull(on){full=on;document.body.classList.toggle('full',on);if(!on)real=false;fsLabel();if(on)scrollTo(0,0)}
+$('fs').onclick=async()=>{if(full){const x=document.exitFullscreen||document.webkitExitFullscreen;if(real&&(document.fullscreenElement||document.webkitFullscreenElement))try{await x.call(document)}catch(e){}setFull(false);return}
+  const el=document.documentElement,go=el.requestFullscreen||el.webkitRequestFullscreen;if(go)try{await go.call(el,{navigationUI:'hide'});real=true}catch(e){}setFull(true)};
+const fsOut=()=>{if(real&&!(document.fullscreenElement||document.webkitFullscreenElement))setFull(false)};
+document.addEventListener('fullscreenchange',fsOut);document.addEventListener('webkitfullscreenchange',fsOut);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&full&&!real)setFull(false)});
+function panel(){fsLabel();
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   const L=S.mode==='learn';$('lessons').hidden=!L;$('setup').hidden=L;$('lvl').hidden=S.mode!=='cpu';
   if(L){$('lessons').innerHTML=`<h2>${T(['Lessons','Amasomo'])}</h2><ol>`+LESSONS.map((l,i)=>`<li><button type="button" data-l="${i}" ${i===S.les?'aria-current="true"':''}>${svg(l.p.toUpperCase())}<span>${T(l.n)}<small>${T(S.done.includes(i)?['Done','Ryarangiye']:l.s)}</small></span>${S.done.includes(i)?'<svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>':''}</button></li>`).join('')+'</ol>';
