@@ -347,7 +347,13 @@ const SFX={move:[[520,0,.07,'triangle',.12,380]],cap:[[330,0,.08,'square',.07,16
  check:[[880,0,.1,'square',.06],[660,.12,.15,'square',.06]],castle:[[400,0,.06,'triangle',.13],[520,.09,.08,'triangle',.13]],no:[[170,0,.16,'sawtooth',.045,130]],star:[[880,0,.08,'sine',.13],[1320,.07,.18,'sine',.11]],
  promo:[[523,0,.1,'triangle',.13],[659,.08,.1,'triangle',.13],[784,.16,.1,'triangle',.13],[1047,.24,.32,'triangle',.14]],draw:[[523,0,.18,'triangle',.12],[523,.2,.3,'triangle',.1]],
  win:[[523,0,.14,'triangle',.15],[659,.13,.14,'triangle',.15],[784,.26,.14,'triangle',.15],[1047,.39,.55,'triangle',.16],[659,.39,.55,'sine',.07]],sad:[[392,0,.25,'triangle',.12],[370,.26,.25,'triangle',.12],[349,.52,.55,'triangle',.12,300]]};
-function sfx(k){if(S.sound===false)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();for(const x of SFX[k])tone(...x)}catch(e){}}
+// iPhone and iPad only let a page start sound during a tap, and mute web sound with the ringer.
+// So the sound is switched on at every tap, and the page asks to play like a media app.
+function unlock(){if(S.sound===false)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}}
+for(const t of['pointerdown','touchend','click','keydown'])addEventListener(t,unlock,{capture:true,passive:true});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
+function sfx(k){if(S.sound===false||!ac)return;try{if(ac.state!=='running')ac.resume().catch(()=>{});for(const x of SFX[k])tone(...x)}catch(e){}}
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(x,y,n=40,spread=1,cols=['#ffb300','#e0325c','#3a9d90','#2b59d9','#fffdf7','#4a1f4f']){if(calm())return;const d=devicePixelRatio||1;if(cv.width!==Math.round(innerWidth*d)||cv.height!==Math.round(innerHeight*d)){cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
   for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3*Math.min(spread,1.4),v=(3.5+Math.random()*6.5)*spread;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:4+Math.random()*4,c:cols[i%cols.length],life:70+Math.random()*50})}
@@ -369,7 +375,7 @@ function runFx(f){const{m,me}=f,mate=inCheck(G)&&!legal(G).length,human=S.mode!=
     if(mate){setTimeout(()=>{if(human){sfx('win');party()}else sfx('sad')},m.c||m.p?260:120)}
     else if(inCheck(G))setTimeout(()=>sfx('check'),130)},delay)}
 function sndLabel(){const on=S.sound!==false;$('snd').setAttribute('aria-pressed',on);$('snd').querySelector('span').textContent=T(on?['Sound on','Ijwi rirakora']:['Sound off','Ijwi ryazimye']);$('sndw').style.display=on?'':'none';$('sndx').style.display=on?'none':''}
-$('snd').onclick=()=>{S.sound=S.sound===false;save();sndLabel();sfx('star')};
+$('snd').onclick=()=>{S.sound=S.sound===false;save();sndLabel();if(S.sound){unlock();sfx('star')}};
 for(const c of'wb')$('n'+c).oninput=e=>{S.names[c]=e.target.value;save();if(S.mode==='two'&&!busy&&!over&&!pending&&sel<0){marks={};turnTalk()}draw()};
 function fsLabel(){$('fs').querySelector('span').textContent=T(full?['Exit full screen','Va kuri ecran yose']:['Full screen','Ecran yose']);$('fs').setAttribute('aria-pressed',full);$('fsi').setAttribute('d',full?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}
 function setFull(on){full=on;document.body.classList.toggle('full',on);if(!on)real=false;fsLabel();if(on)scrollTo(0,0)}
