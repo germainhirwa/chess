@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Learn chess</title>
+<meta name="claude:search" content="A chess game that teaches beginners how to play. Short lessons cover each piece, check, checkmate, castling and en passant, then players face the computer or a friend on the same device. A coach explains why a move is not allowed, marks where the piece can go and warns before mistakes. The text can switch between English and Kinyarwanda. Bright yellow page with a teal board. Also called a chess trainer or chess tutor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffc933;--ink:#251836;--pl:#4a1f4f;--lt:#fff3d1;--dk:#3a9d90;--red:#d92b4b;--wh:#fffdf7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,#say b{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+[hidden]{display:none!important}
+button{font-size:17px;font-weight:600;line-height:1.2;min-height:46px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--wh);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #2b59d9;outline-offset:2px}
+button[aria-pressed=true],button.main{background:var(--ink);color:#fff}
+.sh{fill:#25183633}.bk{fill:var(--a);stroke:#251836;stroke-width:2.6;stroke-linejoin:round}.fg{fill:var(--b);fill-rule:evenodd}
+.W{--a:#251836;--b:#fffdf7}.B{--a:#ffd9a8;--b:#251836}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-k" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M18.4 14.1Q18.4 14 18.5 13.9Q17.7 13 16.5 12.3Q14.9 11.4 13.1 11.4Q11.3 11.4 9.7 12.3Q8 13.2 7 14.9Q6.1 16.6 6.1 18.4Q6.1 20.3 7 21.9Q7.9 23.6 9.6 24.5Q10.1 24.8 10.6 25H18.4ZM21.6 25H29.4Q29.9 24.8 30.4 24.5Q32.1 23.6 33 21.9Q33.9 20.3 33.9 18.4Q33.9 16.6 33 14.9Q32 13.2 30.4 12.3Q28.7 11.4 26.9 11.4Q25.2 11.4 23.5 12.3Q22.3 13 21.5 13.9Q21.6 14 21.6 14.1ZM11.4 27.3V34.2H28.6V27.3ZM9.6 36V27.3Q8.6 27 7.8 26.5Q6.2 25.3 5 23.1Q3.7 20.9 3.7 18.4Q3.7 16 5 13.8Q6.2 11.5 8.5 10.3Q10.7 9.1 13.1 9.1Q14.9 9.1 16.6 9.8V9.8Q16.6 9 17 8.2Q17.4 7.5 18.2 7.1Q18.5 7 18.8 6.9V5.6H16.4V4.1H18.8V2.1H21.2V4.1H23.6V5.6H21.2V6.9Q21.6 7 21.9 7.1Q22.6 7.5 23 8.2Q23.4 9 23.4 9.8V9.8Q25.1 9.1 26.9 9.1Q29.3 9.1 31.5 10.3Q33.8 11.5 35 13.8Q36.3 16 36.3 18.4Q36.3 20.9 35 23.1Q33.8 25.3 32.3 26.5Q31.4 27 30.4 27.3V36ZM17.9 10Q17.9 10.5 18.2 11Q18.5 11.5 19 11.8Q19.5 12.1 20 12.1Q20.5 12.1 21.1 11.8Q21.6 11.5 21.8 11Q22.1 10.5 22.1 10Q22.1 9.4 21.8 8.9Q21.6 8.4 21.1 8.1Q20.5 7.9 20 7.9Q19.5 7.9 19 8.1Q18.5 8.4 18.2 8.9Q17.9 9.4 17.9 10ZM27.4 28.5V33H12.6V28.5ZM17.3 23.8H10.9Q10.5 23.7 10.1 23.4Q8.8 22.6 8 21.3Q7.3 19.9 7.3 18.4Q7.3 16.9 8 15.5Q8.8 14.1 10.2 13.3Q11.5 12.6 13 12.6Q14.4 12.6 15.7 13.3Q16.7 13.9 17.3 14.7Q17.3 14.7 17.3 14.8ZM22.7 14.8Q22.7 14.7 22.7 14.7Q23.4 13.9 24.3 13.3Q25.7 12.6 27 12.6Q28.5 12.6 29.9 13.3Q31.2 14.1 32 15.5Q32.8 16.9 32.8 18.4Q32.8 19.9 32 21.3Q31.3 22.6 29.9 23.4Q29.5 23.7 29.1 23.8H22.7Z"/><path class="fg" d="M18.4 14.1Q18.4 14 18.5 13.9Q17.7 13 16.5 12.3Q14.9 11.4 13.1 11.4Q11.3 11.4 9.7 12.3Q8 13.2 7 14.9Q6.1 16.6 6.1 18.4Q6.1 20.3 7 21.9Q7.9 23.6 9.6 24.5Q10.1 24.8 10.6 25H18.4ZM21.6 25H29.4Q29.9 24.8 30.4 24.5Q32.1 23.6 33 21.9Q33.9 20.3 33.9 18.4Q33.9 16.6 33 14.9Q32 13.2 30.4 12.3Q28.7 11.4 26.9 11.4Q25.2 11.4 23.5 12.3Q22.3 13 21.5 13.9Q21.6 14 21.6 14.1ZM11.4 27.3V34.2H28.6V27.3ZM9.6 36V27.3Q8.6 27 7.8 26.5Q6.2 25.3 5 23.1Q3.7 20.9 3.7 18.4Q3.7 16 5 13.8Q6.2 11.5 8.5 10.3Q10.7 9.1 13.1 9.1Q14.9 9.1 16.6 9.8V9.8Q16.6 9 17 8.2Q17.4 7.5 18.2 7.1Q18.5 7 18.8 6.9V5.6H16.4V4.1H18.8V2.1H21.2V4.1H23.6V5.6H21.2V6.9Q21.6 7 21.9 7.1Q22.6 7.5 23 8.2Q23.4 9 23.4 9.8V9.8Q25.1 9.1 26.9 9.1Q29.3 9.1 31.5 10.3Q33.8 11.5 35 13.8Q36.3 16 36.3 18.4Q36.3 20.9 35 23.1Q33.8 25.3 32.3 26.5Q31.4 27 30.4 27.3V36ZM17.9 10Q17.9 10.5 18.2 11Q18.5 11.5 19 11.8Q19.5 12.1 20 12.1Q20.5 12.1 21.1 11.8Q21.6 11.5 21.8 11Q22.1 10.5 22.1 10Q22.1 9.4 21.8 8.9Q21.6 8.4 21.1 8.1Q20.5 7.9 20 7.9Q19.5 7.9 19 8.1Q18.5 8.4 18.2 8.9Q17.9 9.4 17.9 10ZM27.4 28.5V33H12.6V28.5ZM17.3 23.8H10.9Q10.5 23.7 10.1 23.4Q8.8 22.6 8 21.3Q7.3 19.9 7.3 18.4Q7.3 16.9 8 15.5Q8.8 14.1 10.2 13.3Q11.5 12.6 13 12.6Q14.4 12.6 15.7 13.3Q16.7 13.9 17.3 14.7Q17.3 14.7 17.3 14.8ZM22.7 14.8Q22.7 14.7 22.7 14.7Q23.4 13.9 24.3 13.3Q25.7 12.6 27 12.6Q28.5 12.6 29.9 13.3Q31.2 14.1 32 15.5Q32.8 16.9 32.8 18.4Q32.8 19.9 32 21.3Q31.3 22.6 29.9 23.4Q29.5 23.7 29.1 23.8H22.7Z"/></symbol>
+<symbol id="g-q" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M6.7 12.9Q4.6 12.9 4.3 10.7Q4.3 10.1 4.6 9.5Q5 8.9 5.6 8.6Q6.2 8.3 6.9 8.3Q7.5 8.3 8.1 8.6Q8.7 8.9 9 9.5Q9.3 10.1 9.3 10.7Q9.3 12.2 8 12.7L13.4 24.1L12.2 8.2Q10.3 8.2 9.9 6.1Q9.9 5.5 10.2 4.9Q10.6 4.3 11.2 4Q11.8 3.7 12.5 3.7Q13.1 3.7 13.7 4Q14.3 4.3 14.6 4.9Q15 5.5 15 6.1Q14.9 7.1 13.9 7.9L18.2 24.8L19.1 6.3Q17.6 5.6 17.6 4.5Q17.6 3.9 17.9 3.3Q18.3 2.7 18.9 2.4Q19.5 2.1 20.1 2.1Q20.7 2.1 21.3 2.4Q21.9 2.7 22.3 3.3Q22.6 3.9 22.6 4.5Q22.5 5.7 21 6.3L21.9 24.9L26.1 8.1Q25 7.1 25 6.1Q25 5.5 25.4 4.9Q25.7 4.3 26.3 4Q26.9 3.7 27.5 3.7Q28.2 3.7 28.8 4Q29.4 4.3 29.8 4.9Q30.1 5.5 30.1 6.1Q29.8 8 27.9 8.4L25.8 24.1L31.6 12.4Q30.7 11.7 30.7 10.7Q30.7 10.1 31 9.5Q31.3 8.9 31.9 8.6Q32.5 8.3 33.1 8.3Q33.8 8.3 34.4 8.6Q35 8.9 35.4 9.5Q35.7 10.1 35.7 10.7Q35.4 12.8 33.1 12.8L29.5 23.3V36H10V23.3ZM28.2 27.9V26.2H11.7V27.9ZM28.2 34.7V32.9H11.7V34.7Z"/><path class="fg" d="M6.7 12.9Q4.6 12.9 4.3 10.7Q4.3 10.1 4.6 9.5Q5 8.9 5.6 8.6Q6.2 8.3 6.9 8.3Q7.5 8.3 8.1 8.6Q8.7 8.9 9 9.5Q9.3 10.1 9.3 10.7Q9.3 12.2 8 12.7L13.4 24.1L12.2 8.2Q10.3 8.2 9.9 6.1Q9.9 5.5 10.2 4.9Q10.6 4.3 11.2 4Q11.8 3.7 12.5 3.7Q13.1 3.7 13.7 4Q14.3 4.3 14.6 4.9Q15 5.5 15 6.1Q14.9 7.1 13.9 7.9L18.2 24.8L19.1 6.3Q17.6 5.6 17.6 4.5Q17.6 3.9 17.9 3.3Q18.3 2.7 18.9 2.4Q19.5 2.1 20.1 2.1Q20.7 2.1 21.3 2.4Q21.9 2.7 22.3 3.3Q22.6 3.9 22.6 4.5Q22.5 5.7 21 6.3L21.9 24.9L26.1 8.1Q25 7.1 25 6.1Q25 5.5 25.4 4.9Q25.7 4.3 26.3 4Q26.9 3.7 27.5 3.7Q28.2 3.7 28.8 4Q29.4 4.3 29.8 4.9Q30.1 5.5 30.1 6.1Q29.8 8 27.9 8.4L25.8 24.1L31.6 12.4Q30.7 11.7 30.7 10.7Q30.7 10.1 31 9.5Q31.3 8.9 31.9 8.6Q32.5 8.3 33.1 8.3Q33.8 8.3 34.4 8.6Q35 8.9 35.4 9.5Q35.7 10.1 35.7 10.7Q35.4 12.8 33.1 12.8L29.5 23.3V36H10V23.3ZM28.2 27.9V26.2H11.7V27.9ZM28.2 34.7V32.9H11.7V34.7Z"/></symbol>
+<symbol id="g-r" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M27.3 9.8V7.7H12.7V9.8ZM28.9 31.9V29.4H11.1V31.9ZM16.8 2.1H23.1V5.6H26.9V2.1H33.1V5.8H30.4V9.1L28.4 12.5V25.7L30.4 29.1V32.4H33.1V36H6.9V32.4H9.5V29.1L11.6 25.7H11.7V12.5H11.6L9.5 9.1V5.8H6.9V2.1H12.9V5.6H16.8ZM31.8 34.8V33.5H8.2V34.8Z"/><path class="fg" d="M27.3 9.8V7.7H12.7V9.8ZM28.9 31.9V29.4H11.1V31.9ZM16.8 2.1H23.1V5.6H26.9V2.1H33.1V5.8H30.4V9.1L28.4 12.5V25.7L30.4 29.1V32.4H33.1V36H6.9V32.4H9.5V29.1L11.6 25.7H11.7V12.5H11.6L9.5 9.1V5.8H6.9V2.1H12.9V5.6H16.8ZM31.8 34.8V33.5H8.2V34.8Z"/></symbol>
+<symbol id="g-b" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M14.7 24.3Q14.7 23 15.4 21.8Q15.6 21.4 15.9 21.1Q14.5 20.2 13.7 18.8Q12.7 17.2 12.7 15.4V15.3Q12.7 13.4 13.7 11.8Q14.7 10.1 16.4 9.1Q17.1 8.8 17.7 8.6Q17.1 8.2 16.8 7.5Q16.3 6.6 16.3 5.7Q16.3 4.7 16.8 3.9Q17.3 3 18.2 2.6Q19 2.1 20 2.1Q20.9 2.1 21.8 2.6Q22.7 3 23.2 3.9Q23.7 4.7 23.7 5.7Q23.7 6.6 23.2 7.5Q22.9 8.2 22.3 8.6Q22.9 8.8 23.6 9.1Q25.3 10.1 26.3 11.8Q27.3 13.4 27.3 15.3V15.4Q27.3 17.2 26.3 18.8Q25.5 20.2 24.2 21.1Q24.4 21.4 24.6 21.8Q25.3 23 25.3 24.3Q25.3 25.7 24.6 26.9L30.9 36H9.1L15.3 26.8Q14.7 25.6 14.7 24.3ZM21.3 19.3V16.5H25.2V14H21.3V11.2H18.7V14H14.8V16.5H18.7V19.3Z"/><path class="fg" d="M14.7 24.3Q14.7 23 15.4 21.8Q15.6 21.4 15.9 21.1Q14.5 20.2 13.7 18.8Q12.7 17.2 12.7 15.4V15.3Q12.7 13.4 13.7 11.8Q14.7 10.1 16.4 9.1Q17.1 8.8 17.7 8.6Q17.1 8.2 16.8 7.5Q16.3 6.6 16.3 5.7Q16.3 4.7 16.8 3.9Q17.3 3 18.2 2.6Q19 2.1 20 2.1Q20.9 2.1 21.8 2.6Q22.7 3 23.2 3.9Q23.7 4.7 23.7 5.7Q23.7 6.6 23.2 7.5Q22.9 8.2 22.3 8.6Q22.9 8.8 23.6 9.1Q25.3 10.1 26.3 11.8Q27.3 13.4 27.3 15.3V15.4Q27.3 17.2 26.3 18.8Q25.5 20.2 24.2 21.1Q24.4 21.4 24.6 21.8Q25.3 23 25.3 24.3Q25.3 25.7 24.6 26.9L30.9 36H9.1L15.3 26.8Q14.7 25.6 14.7 24.3ZM21.3 19.3V16.5H25.2V14H21.3V11.2H18.7V14H14.8V16.5H18.7V19.3Z"/></symbol>
+<symbol id="g-n" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M17.1 7.6Q17.9 7.1 17.9 6.2Q17.9 5.6 17.6 5Q17.3 4.3 17.3 3.8Q17.3 2.8 18.6 2.1Q20.5 3.9 20.7 4.9Q20.8 5.9 20.8 6.2Q20.8 7.3 20.1 7.6H20.2Q20.2 7.6 20.1 7.6Q32.3 15.3 33.3 36H11.3Q11 34.7 11 33.4Q11 29.8 15.6 26.6Q20.2 23.4 20.2 20.8Q20.2 20.6 20.2 20.5Q18.7 24.3 16 24.3Q16 24.3 15.8 24.3Q13.7 27.6 11.4 27.6Q11.3 27.6 11.3 27.6L12.3 25.2L9.9 27Q7.3 26.4 6.7 24.5Q8.7 19.3 8.7 15Q8.7 14.4 8.7 13.8Q9.8 11.3 12 9Q12.1 8.8 12.1 8.6Q12.1 7.9 11.6 7.6Q11 7.3 11 6.5Q11 5.7 11.5 4.2Q13.9 4.8 15.1 7.6ZM11.3 13.4V13.7Q11.4 14.4 11.5 14.4H12Q13.6 14.4 13.6 13.3Q13.6 12.5 14.6 11.4H14.4Q12.2 11.4 11.4 12.9ZM8.8 23.6V24.1Q8.8 24.8 9.4 24.8H9.7Q11.3 24.4 11.3 23.2L11.1 22.4Q9.7 22.4 8.8 23.6ZM20.1 9.4 21.3 11.4Q29.8 17.5 29.9 34.8H31.7Q30.6 15.6 20.1 9.4Z"/><path class="fg" d="M17.1 7.6Q17.9 7.1 17.9 6.2Q17.9 5.6 17.6 5Q17.3 4.3 17.3 3.8Q17.3 2.8 18.6 2.1Q20.5 3.9 20.7 4.9Q20.8 5.9 20.8 6.2Q20.8 7.3 20.1 7.6H20.2Q20.2 7.6 20.1 7.6Q32.3 15.3 33.3 36H11.3Q11 34.7 11 33.4Q11 29.8 15.6 26.6Q20.2 23.4 20.2 20.8Q20.2 20.6 20.2 20.5Q18.7 24.3 16 24.3Q16 24.3 15.8 24.3Q13.7 27.6 11.4 27.6Q11.3 27.6 11.3 27.6L12.3 25.2L9.9 27Q7.3 26.4 6.7 24.5Q8.7 19.3 8.7 15Q8.7 14.4 8.7 13.8Q9.8 11.3 12 9Q12.1 8.8 12.1 8.6Q12.1 7.9 11.6 7.6Q11 7.3 11 6.5Q11 5.7 11.5 4.2Q13.9 4.8 15.1 7.6ZM11.3 13.4V13.7Q11.4 14.4 11.5 14.4H12Q13.6 14.4 13.6 13.3Q13.6 12.5 14.6 11.4H14.4Q12.2 11.4 11.4 12.9ZM8.8 23.6V24.1Q8.8 24.8 9.4 24.8H9.7Q11.3 24.4 11.3 23.2L11.1 22.4Q9.7 22.4 8.8 23.6ZM20.1 9.4 21.3 11.4Q29.8 17.5 29.9 34.8H31.7Q30.6 15.6 20.1 9.4Z"/></symbol>
+<symbol id="g-p" viewBox="0 0 40 40"><ellipse class="sh" cx="20" cy="36.5" rx="13" ry="2.600"/><path class="bk" d="M6.3 36Q6.1 34.7 6.1 33.4Q6.1 29.8 8 26.5Q9.8 23.1 13.1 21.4Q14 20.9 14.9 20.6Q14.2 19.9 13.7 19Q12.8 17.3 12.8 15.5Q12.8 13.6 13.8 11.9Q14.7 10.2 16.5 9.2Q17.1 8.9 17.7 8.7Q17.1 8.3 16.8 7.6Q16.3 6.7 16.3 5.8Q16.3 4.8 16.8 3.9Q17.3 3.1 18.2 2.6Q19 2.1 20 2.1Q20.9 2.1 21.8 2.6Q22.7 3.1 23.2 3.9Q23.7 4.8 23.7 5.8Q23.7 6.7 23.2 7.6Q22.8 8.3 22.2 8.7Q22.9 8.9 23.5 9.2Q25.2 10.2 26.2 11.9Q27.2 13.6 27.2 15.5Q27.2 17.3 26.3 19Q25.8 19.9 25.1 20.6Q25.9 20.9 26.8 21.4Q30.1 23.1 32 26.5Q33.9 29.8 33.9 33.4Q33.9 34.7 33.6 36Z"/><path class="fg" d="M6.3 36Q6.1 34.7 6.1 33.4Q6.1 29.8 8 26.5Q9.8 23.1 13.1 21.4Q14 20.9 14.9 20.6Q14.2 19.9 13.7 19Q12.8 17.3 12.8 15.5Q12.8 13.6 13.8 11.9Q14.7 10.2 16.5 9.2Q17.1 8.9 17.7 8.7Q17.1 8.3 16.8 7.6Q16.3 6.7 16.3 5.8Q16.3 4.8 16.8 3.9Q17.3 3.1 18.2 2.6Q19 2.1 20 2.1Q20.9 2.1 21.8 2.6Q22.7 3.1 23.2 3.9Q23.7 4.8 23.7 5.8Q23.7 6.7 23.2 7.6Q22.8 8.3 22.2 8.7Q22.9 8.9 23.5 9.2Q25.2 10.2 26.2 11.9Q27.2 13.6 27.2 15.5Q27.2 17.3 26.3 19Q25.8 19.9 25.1 20.6Q25.9 20.9 26.8 21.4Q30.1 23.1 32 26.5Q33.9 29.8 33.9 33.4Q33.9 34.7 33.6 36Z"/></symbol>
+</defs></svg>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:1120px;margin:auto;padding:14px 16px 10px}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1;font-weight:800}
+#tabs{display:flex;gap:6px}
+#lang{display:flex;margin-right:auto}#lang button{font-size:15px;padding:6px 12px;min-height:44px}#lang button:first-child{border-radius:12px 0 0 12px}#lang button:last-child{border-radius:0 12px 12px 0;margin-left:-2px}
+@media(max-width:560px){#tabs{width:100%}#lang{margin:0}#lang button{padding:6px 8px;font-size:14px}:lang(rw) #tabs button{white-space:normal}#tabs button{flex:1 1 auto;padding:6px 4px;font-size:15px;white-space:nowrap}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1120px;margin:auto;padding:0 16px 28px}
+#frame{position:relative;background:var(--pl);padding:clamp(6px,1.4vw,14px);border-radius:18px;box-shadow:0 8px 0 #2c1033;width:100%;max-width:640px;margin-inline:auto}
+#in{position:relative}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none}
+#arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sq{position:relative;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:0;display:block}
+.sq.lt{background:var(--lt)}.sq.dk{background:var(--dk)}
+.sq.own{touch-action:none}
+.sq.last{box-shadow:inset 0 0 0 100px #ffc93380}
+.sq.sel{background:#ffb300;box-shadow:none}
+.sq .pc{position:absolute;inset:3%;width:94%;height:94%}
+.sq.dot:has(.star)::after{display:none}
+.sq.lift .pc{opacity:.25}
+.sq i{position:absolute;font:700 clamp(10px,1.5vw,13px)/1 Nunito,sans-serif;color:var(--ink)}.sq .r{top:3px;left:3px}.sq .f{bottom:3px;right:3px}
+.sq.dot::after{content:"";position:absolute;inset:35%;border-radius:50%;background:var(--ink)}
+.sq.cap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:clamp(3px,.6vw,5px) solid var(--ink)}
+.sq.glow .pc{animation:hop .9s ease-in-out infinite alternate}.sq.glow{box-shadow:inset 0 0 0 4px #ffb300}
+.sq.why{box-shadow:inset 0 0 0 5px #e0325c}
+.sq.chk,.sq.bad{background:#f0607a}
+.sq.bad::before{content:"";position:absolute;inset:18%;z-index:1;background:linear-gradient(45deg,#0000 44%,#8c0f2b 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#8c0f2b 44% 56%,#0000 56%);opacity:.85}
+.sq.bad:has(.pc)::before{inset:60% 4% 4% 60%}
+.sq.shake{animation:shake .35s}
+.star{position:absolute;inset:16%;width:68%;fill:#ffb300;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.star.sm{inset:2% 2% auto auto;width:38%}
+.ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;aspect-ratio:1}.ghost .pc{width:115%}
+@keyframes hop{to{transform:translateY(-6%)}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#side{display:grid;gap:14px;align-content:start;width:100%;max-width:640px;margin-inline:auto}
+#coach{background:var(--wh);border-radius:18px;padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 14px;align-items:start}
+#coach>.face{width:64px;height:64px;border-radius:50%;background:var(--dk);padding:5px}.no>.face{background:#f0607a!important}.yes>.face{background:var(--bg)!important}
+#say{min-height:92px}#say small{display:block;font-size:15px;font-weight:700}#say b{display:block;font-size:20px;line-height:1.2;font-weight:600;text-wrap:pretty}#say span{display:block;margin-top:5px}
+.no #say b{color:#a8133a}
+#acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}#acts button{flex:1 1 auto}
+#acts .pick{display:flex;align-items:center;gap:6px;justify-content:center;padding:4px 12px}#acts .pick .pc{width:38px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}#frame{max-width:min(100%,calc(100vh - 110px));min-width:420px}}
+@media(max-width:560px){header{gap:8px 10px;padding-inline:14px}h1{font-size:28px}#tabs [data-m=learn]{flex:0 0 auto;padding-inline:8px}}
+</style>
+<header><h1 data-rw="Iga Chess">Learn chess</h1><div id="lang" role="group" aria-label="Language / Ururimi"><button type="button" data-g="en" lang="en">English</button><button type="button" data-g="rw" lang="rw">Kinyarwanda</button></div><nav id="tabs" aria-label="What to do"><button type="button" data-m="learn" data-rw="Amasomo">Lessons</button><button type="button" data-m="cpu" data-rw="Kina na mudasobwa">Play the computer</button><button type="button" data-m="two" data-rw="Abakinnyi babiri">Two players</button></nav></header>
+<main id="play">
+<div id="frame"><div id="in"><div id="board" role="group" aria-label="Chess board"></div><svg id="arrow" viewBox="0 0 80 80" fill="none" aria-hidden="true"></svg></div></div>
+<div id="side">
+<section id="coach" aria-label="Coach"><svg class="face pc W" viewBox="0 0 40 40" aria-hidden="true"><use href="#g-n"/></svg><div id="say" aria-live="polite"></div><div id="acts"></div></section>
+<style>
+#lessons h2,#setup h2{font-size:22px;line-height:1.2;margin-bottom:6px}
+#lessons ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#lessons button{width:100%;height:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:6px 10px;border-color:transparent;background:#ffe08a}
+#lessons button[aria-current]{border-color:var(--ink);background:var(--wh)}
+#lessons .pc{width:34px;flex:none}@media(max-width:400px){#lessons button{font-size:16px;padding:6px;gap:5px}#lessons .pc{width:30px}}#lessons span{flex:1}#lessons small{display:block;font:500 14px/1.2 Nunito,sans-serif}
+.ok{width:20px;flex:none;fill:none;stroke:#12705f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#setup{display:grid;gap:14px}
+#lvl div{display:flex;gap:6px}#lvl button{flex:1}
+#setup label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}#warn{width:24px;height:24px;accent-color:var(--ink);flex:none}
+#taken{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px}#taken div{display:flex;flex-wrap:wrap;min-height:28px;align-items:center}#taken .pc{width:26px;margin-right:-6px}
+#taken em{font-style:normal}
+</style>
+<section id="lessons"></section>
+<section id="setup"><div id="lvl"><h2 data-rw="Mudasobwa ikine ku ruhe rwego?">How strong is the computer?</h2><div><button type="button" data-v="easy" data-rw="Yoroshye">Easy</button><button type="button" data-v="medium" data-rw="Iringaniye">Medium</button><button type="button" data-v="hard" data-rw="Ikomeye">Hard</button></div></div>
+<label><input type="checkbox" id="warn"><span data-rw="Mburira mbere yo gukora ikosa">Warn me before I make a mistake</span></label><div id="taken"></div></section>
+</div></main>
+<style>
+#pieces{background:var(--pl);color:#fff3d1;padding:clamp(28px,4vw,48px) 16px}
+#pieces h2{font-size:clamp(26px,3.5vw,36px);line-height:1.1;max-width:1088px;margin:0 auto 18px}
+#ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 28px;max-width:1088px;margin:auto}
+#ref li{display:flex;gap:14px;align-items:start}#ref .pc{width:64px;flex:none;background:var(--dk);border-radius:14px;padding:4px}
+#ref h3{font-size:21px;line-height:1.1}#ref b{color:var(--bg);font-size:15px}
+</style>
+<section id="pieces"><h2 data-rw="Uko buri gikinisho kigenda">How every piece moves</h2><ul id="ref"></ul></section>
+<script>{
+// ---- Chess rules. Squares are 0..63, a1 = 0, h8 = 63. White pieces are upper case. ----
+// Kinyarwanda names. Verbs and adjectives agree with the noun, so sb() gives the subject prefix.
+const RN={p:'umusirikare',n:'ifarashi',b:'musenyeri',r:'umunara',q:'umwamikazi',k:'umwami'},RT={p:'uyu musirikare',n:'iyi farashi',b:'uyu musenyeri',r:'uyu munara',q:'uyu mwamikazi',k:'uyu mwami'};
+const sb=k=>k==='n'?'i':k==='r'?'u':'a',yo=k=>RN[k]+(k==='n'?' yawe':' wawe'),na=x=>/^[aeiou]/.test(x)?'n’'+x:'na '+x,up=s=>s[0].toUpperCase()+s.slice(1);
+const N8=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],ROOK=[[1,0],[-1,0],[0,1],[0,-1]],BISH=[[1,1],[1,-1],[-1,1],[-1,-1]],ALL8=[...ROOK,...BISH];
+const NAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},VAL={p:100,n:310,b:325,r:500,q:900,k:0};
+const fl=s=>s&7,rk=s=>s>>3,sq=s=>'abcdefgh'[fl(s)]+(rk(s)+1),un=t=>'abcdefgh'.indexOf(t[0])+8*(t[1]-1);
+const on=(f,r)=>f>=0&&f<8&&r>=0&&r<8,isW=p=>p<'a',side=p=>p?(p<'a'?'w':'b'):'',low=p=>p.toLowerCase(),opp=c=>c==='w'?'b':'w';
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+function parse(fen){const [a,t='w',c='-',e='-',h=0]=fen.split(' '),b=Array(64).fill('');a.split('/').forEach((row,i)=>{let f=0;for(const x of row)if(x>'0'&&x<'9')f+=+x;else b[(7-i)*8+f++]=x});return{b,t,c:c==='-'?'':c,e:e==='-'?-1:un(e),h:+h}}
+function fen(g){let o=[];for(let r=7;r>=0;r--){let s='',n=0;for(let f=0;f<8;f++){const p=g.b[r*8+f];if(p){if(n)s+=n;n=0;s+=p}else n++}o.push(s+(n||''))}return o.join('/')+` ${g.t} ${g.c||'-'} ${g.e<0?'-':sq(g.e)} ${g.h} 1`}
+function attackers(g,s,by,first){ // squares of the pieces of side `by` that attack s
+  const b=g.b,f=fl(s),r=rk(s),o=[],w=by==='w',is=(p,k)=>p===(w?k.toUpperCase():k);
+  for(const d of[-1,1]){const y=r+(w?-1:1);if(on(f+d,y)&&is(b[y*8+f+d],'p')){o.push(y*8+f+d);if(first)return o}}
+  for(const[x,y]of N8)if(on(f+x,r+y)&&is(b[(r+y)*8+f+x],'n')){o.push((r+y)*8+f+x);if(first)return o}
+  for(let i=0;i<8;i++){const[x,y]=ALL8[i];let F=f+x,R=r+y,n=1;while(on(F,R)){const p=b[R*8+F];if(p){if(side(p)===by){const k=low(p);if(k==='q'||k===(i<4?'r':'b')||(k==='k'&&n===1)){o.push(R*8+F);if(first)return o}}break}F+=x;R+=y;n++}}
+  return o}
+const king=(g,c)=>g.b.indexOf(c==='w'?'K':'k');
+const inCheck=(g,c=g.t)=>{const k=king(g,c);return k>=0&&attackers(g,k,opp(c),true).length>0};
+function pseudo(g,caps){const b=g.b,w=g.t==='w',o=[];
+  for(let s=0;s<64;s++){const p=b[s];if(!p||isW(p)!==w)continue;const k=low(p),f=fl(s),r=rk(s);
+    if(k==='p'){const d=w?1:-1,add=(t,c,e)=>{if(rk(t)===(w?7:0))for(const q of'qrbn')o.push({f:s,t,c,p:q});else o.push({f:s,t,c,e})};
+      if(on(f,r+d)){const t=s+8*d;if(!b[t]&&(!caps||rk(t)===(w?7:0))){add(t,'');}
+        if(!caps&&!b[t]&&r===(w?1:6)&&!b[t+8*d])o.push({f:s,t:t+8*d,c:'',two:1});
+        for(const x of[-1,1])if(on(f+x,r+d)){const u=t+x;if(b[u]&&isW(b[u])!==w)add(u,b[u]);else if(u===g.e&&b[s+x]===(w?'p':'P'))add(u,b[s+x],1)}}
+    }else{const slide='brq'.includes(k),D=k==='n'?N8:k==='b'?BISH:k==='r'?ROOK:ALL8;
+      for(const[x,y]of D){let F=f+x,R=r+y;while(on(F,R)){const t=R*8+F,c=b[t];if(c){if(isW(c)!==w)o.push({f:s,t,c});break}if(!caps)o.push({f:s,t,c:''});if(!slide)break;F+=x;R+=y}}
+      if(k==='k'&&!caps)for(const z of[1,-1])if(!castleBar(g,z))o.push({f:s,t:s+2*z,c:'',cs:z})}}
+  return o}
+function castleBar(g,z){ // why castling on side z (1 = king side) is not possible; '' if it is
+  const w=g.t==='w',h=w?4:60,b=g.b,R=w?'R':'r',rs=h+(z>0?3:-4);
+  if(b[h]!==(w?'K':'k')||b[rs]!==R)return'gone';
+  if(!g.c.includes(z>0?(w?'K':'k'):(w?'Q':'q')))return'moved';
+  for(let s=h+z;s!==rs;s+=z)if(b[s])return'full';
+  if(attackers(g,h,opp(g.t),true).length)return'check';
+  if(attackers(g,h+z,opp(g.t),true).length)return'cross';
+  if(attackers(g,h+2*z,opp(g.t),true).length)return'land';
+  return''}
+const BIT={0:'Q',7:'K',4:'KQ',56:'q',63:'k',60:'kq'};
+function make(g,m){const b=g.b,p=b[m.f],u={c:g.c,e:g.e,h:g.h,p};b[m.f]='';if(m.e)b[m.t+(g.t==='w'?-8:8)]='';b[m.t]=m.p?(g.t==='w'?m.p.toUpperCase():m.p):p;
+  if(m.cs){const a=m.cs>0?m.f+3:m.f-4;b[m.f+m.cs]=b[a];b[a]=''}
+  for(const s of[m.f,m.t])if(g.c&&BIT[s])for(const x of BIT[s])g.c=g.c.replace(x,'');
+  g.e=m.two?(m.f+m.t)/2:-1;g.h=m.c||low(p)==='p'?0:g.h+1;g.t=opp(g.t);return u}
+function unmake(g,m,u){const b=g.b;g.t=opp(g.t);b[m.f]=u.p;b[m.t]=m.e?'':m.c;if(m.e)b[m.t+(g.t==='w'?-8:8)]=m.c;if(m.cs){const a=m.cs>0?m.f+3:m.f-4;b[a]=b[m.f+m.cs];b[m.f+m.cs]=''}g.c=u.c;g.e=u.e;g.h=u.h}
+function legal(g,caps){const c=g.t;return pseudo(g,caps).filter(m=>{const u=make(g,m),ok=!inCheck(g,c);unmake(g,m,u);return ok})}
+const posKey=g=>fen(g).split(' ').slice(0,4).join(' ');
+function bare(g){const m=g.b.filter(p=>p&&low(p)!=='k').map(low);return m.length===0||(m.length===1&&'nb'.includes(m[0]))}
+// ---- Computer player: material + position, alpha-beta with a capture search ----
+function evalFor(g){let v=0,b=g.b,n=0;for(const p of b)if(p&&!'pPkK'.includes(p))n++;
+  for(let s=0;s<64;s++){const p=b[s];if(!p)continue;const w=isW(p),k=low(p),r=w?rk(s):7-rk(s),f=fl(s),mid=3.5-Math.max(Math.abs(f-3.5),Math.abs(r-3.5));let x=VAL[k];
+    if(k==='p')x+=r*r*(n<6?3:1)+(f>1&&f<6?mid*8:0);else if(k==='n')x+=mid*14+(r?0:-8);else if(k==='b')x+=mid*7+(r?0:-10);else if(k==='q')x+=mid*2;else if(k==='r')x+=r===6?18:(f===3||f===4?6:0);else x+=n<6?mid*10:(r?-25*r:(f===6||f===2?32:f===4?6:0));
+    v+=w?x:-x}
+  if(n<6&&Math.abs(v)>300){const L=king(g,v>0?'b':'w'),W=king(g,v>0?'w':'b');if(L>=0&&W>=0){const e=Math.max(Math.abs(fl(L)-3.5),Math.abs(rk(L)-3.5))*12-(Math.abs(fl(L)-fl(W))+Math.abs(rk(L)-rk(W)))*5;v+=v>0?e:-e}}
+  return g.t==='w'?v:-v}
+let stopAt=Infinity;
+const order=l=>l.sort((a,b)=>(b.c?VAL[low(b.c)]*10:0)+(b.p?VAL[b.p]:0)-(a.c?VAL[low(a.c)]*10:0)-(a.p?VAL[a.p]:0));
+function ordered(g,l){const w=m=>(m.c?VAL[low(m.c)]*10-VAL[low(g.b[m.f])]:0)+(m.p?VAL[m.p]:0);return l.map(m=>[w(m),m]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function quiet(g,a,b,d){if(Date.now()>stopAt)throw 0;const e=evalFor(g);if(d<=0)return e;if(e>=b)return e;if(e>a)a=e;const c=g.t;
+  for(const m of ordered(g,pseudo(g,true))){const u=make(g,m);if(inCheck(g,c)){unmake(g,m,u);continue}let v;try{v=-quiet(g,-b,-a,d-1)}finally{unmake(g,m,u)}if(v>a)a=v;if(a>=b)break}return a}
+function search(g,d,a,b,ply){if(d<=0){if(inCheck(g)&&!legal(g).length)return-99999+ply;return quiet(g,a,b,6)}
+  if(Date.now()>stopAt)throw 0;const c=g.t;let any=false;
+  for(const m of ordered(g,pseudo(g))){const u=make(g,m);if(inCheck(g,c)){unmake(g,m,u);continue}any=true;let v;try{v=-search(g,d-1,-b,-a,ply+1)}finally{unmake(g,m,u)}if(v>a)a=v;if(a>=b)return a}
+  if(!any)return inCheck(g)?-99999+ply:0;return g.h>=100||bare(g)?0:a}
+function scoreAll(g,d,ms=2500){ // every legal move with an exact score, best first
+  stopAt=Date.now()+ms;let L=ordered(g,legal(g)).map(m=>({m,v:0}));
+  for(let k=1;k<=d;k++){const out=[];try{for(const x of L){const u=make(g,x.m);let v;try{v=-search(g,k-1,-1e6,1e6,1)}finally{unmake(g,x.m,u)}out.push({m:x.m,v})}}catch(e){if(e!==0)throw e;break}L=out.sort((a,b)=>b.v-a.v)}
+  stopAt=Infinity;return L}
+function best(g,d,ms){stopAt=Date.now()+ms;let L=ordered(g,legal(g)),top=L[0];
+  for(let k=1;k<=d;k++){let a=-1e6,bm=null;try{for(const m of L){const u=make(g,m);let v;try{v=-search(g,k-1,-1e6,-a,1)}finally{unmake(g,m,u)}if(v>a){a=v;bm=m}}}catch(e){if(e!==0)throw e;break}top=bm;L=[bm,...L.filter(x=>x!==bm)]}
+  stopAt=Infinity;return top}
+function cpuMove(g,level){if(level==='hard')return best(g,4,1500);
+  const L=scoreAll(g,2,1200),slack=level==='easy'?170:35,top=L[0].v;if(top>90000)return level==='easy'&&Math.random()<.4?L[Math.random()*Math.min(5,L.length)|0].m:L[0].m;
+  let C=L.filter(x=>x.v>=top-slack);if(level==='easy'&&Math.random()<.2)C=L.filter(x=>x.v>=top-380);return C[Math.random()*C.length|0].m}
+const rat=(b,s)=>{const k=low(b[s]);return`${RN[k]} ${k==='n'?'iri':'uri'} kuri ${sq(s)}`};
+// ---- Why a move is not allowed. Returns {why, rw (the same in Kinyarwanda), marks:[squares to point at]} ----
+const squares=n=>n===1?'one square':n+' squares';
+function whyNot(g,f,t){const b=g.b,p=b[f],k=low(p),c=side(p),q=b[t],w=c==='w',dx=fl(t)-fl(f),dy=(rk(t)-rk(f))*(w?1:-1),ax=Math.abs(dx),ay=Math.abs(dy),nm=NAME[k];
+  if(k==='k'&&ay===0&&(ax===2||(q&&side(q)===c&&low(q)==='r'))&&f===(w?4:60)){const z=dx>0?1:-1,r=castleBar(g,z),enemy=s=>attackers(g,s,opp(c)),of=s=>`the ${NAME[low(b[s])]} on ${sq(s)}`;
+    if(!r)return{why:'To castle, move the king exactly two squares toward the rook. The rook jumps over by itself.',rw:'Kugira ngo ukore castling, imura umwami imyanya ibiri neza agana ku munara. Umunara wo usimbuka ubwawo.',marks:[f+2*z]};
+    if(r==='full')return{why:'You can’t castle yet. All the squares between the king and the rook must be empty.',rw:'Nturashobora gukora castling. Imyanya yose iri hagati y’umwami n’umunara igomba kuba irimo ubusa.',marks:[...Array(8).keys()].map(x=>rk(f)*8+x).filter(s=>b[s]&&(z>0?s>f&&s<f+3:s<f&&s>f-4))};
+    if(r==='check')return{why:'You can’t castle while your king is in check.',rw:'Ntushobora gukora castling umwami wawe ari muri check.',marks:enemy(f)};
+    if(r==='cross'||r==='land'){const s=f+(r==='cross'?z:2*z),e=enemy(s);return{why:`You can’t castle here. The king would ${r==='cross'?'pass over':'land on'} ${sq(s)}, and ${of(e[0])} attacks that square.`,rw:`Ntushobora gukora castling hano. Umwami ${r==='cross'?'yanyura':'yagera'} kuri ${sq(s)}, kandi ${rat(b,e[0])} ${sb(low(b[e[0]]))}rahatera.`,marks:[s,...e]}}
+    if(ax===2)return{why:r==='moved'?'You can’t castle on this side any more, because the king or that rook has already moved.':'The king moves only one square at a time. It moves two only when it castles with a rook, and there is no rook ready on this side.',rw:r==='moved'?'Ntugishoboye gukora castling kuri uru ruhande, kuko umwami cyangwa uwo munara yamaze kwimuka.':'Umwami yimuka umwanya umwe gusa. Yimuka ibiri gusa iyo akora castling n’umunara, kandi nta munara witeguye kuri uru ruhande.',marks:[]}}
+  if(q&&side(q)===c)return{why:`Your own ${NAME[low(q)]} is already on ${sq(t)}. You can’t capture your own pieces.`,rw:`${up(yo(low(q)))} ${sb(low(q))}sanzwe ${sb(low(q))}ri kuri ${sq(t)}. Ntushobora kurya ibikinisho byawe.`,marks:[t]};
+  const path=()=>{const x=Math.sign(dx),y=Math.sign(rk(t)-rk(f));let s=f+x+8*y;while(s!==t){if(b[s])return s;s+=x+8*y}return-1};
+  let why='',rw='',marks=[];
+  if(k==='p'){const d=w?8:-8;
+    if(dy<0){why='Pawns never move backward. They only go forward, so think before you push one!';rw='Abasirikare ntibasubira inyuma. Bajya imbere gusa, banza utekereze mbere yo kubimura!'}
+    else if(dy===0){why='Pawns can’t move sideways. They only walk straight ahead.';rw='Abasirikare ntibajya ku ruhande. Bagenda imbere bagororotse gusa.'}
+    else if(dx===0){
+      if(b[f+d]){why=`This pawn is blocked by the ${NAME[low(b[f+d])]} on ${sq(f+d)}. Pawns can’t capture straight ahead and can’t jump.`;rw=`Uyu musirikare yafungiwe inzira ${na(rat(b,f+d))}. Abasirikare ntibarya ikiri imbere yabo neza kandi ntibasimbuka.`;marks=[f+d]}
+      else if(dy===2&&rk(f)!==(w?1:6)){why='A pawn can move two squares only on its very first move. This one has already moved, so it goes one square at a time.';rw='Umusirikare yimuka imyanya ibiri gusa bwa mbere yimutse. Uyu yamaze kwimuka, ubu agenda umwanya umwe umwe.'}
+      else if(dy===2&&q){why=`There is a ${NAME[low(q)]} on ${sq(t)}. Pawns can’t capture straight ahead.`;rw=`Hari ${RN[low(q)]} kuri ${sq(t)}. Abasirikare ntibarya ikiri imbere yabo neza.`;marks=[t]}
+      else if(dy>2){why='That is too far. A pawn moves one square, or two on its first move.';rw='Ni kure cyane. Umusirikare yimuka umwanya umwe, cyangwa ibiri bwa mbere yimutse.'}}
+    else if(dy===1&&ax===1&&!q){const s=t-d;if(b[s]&&low(b[s])==='p'&&side(b[s])!==c&&rk(f)===(w?4:3)){why='You can capture like this (en passant) only right after the other pawn has moved two squares past yours. It is too late now.';rw='Kurya gutya (en passant) bikorwa gusa ako kanya undi musirikare amaze kwimuka imyanya ibiri akakunyuraho. Ubu igihe cyarenze.';marks=[s]}else {why=`Pawns move diagonally only to capture, and there is nothing to capture on ${sq(t)}.`;rw=`Abasirikare bagenda baberamye gusa iyo bagiye kurya, kandi kuri ${sq(t)} nta kintu cyo kurya gihari.`}}
+    else {why='A pawn goes straight ahead. It captures one square diagonally forward, and no farther.';rw='Umusirikare agenda imbere agororotse. Arya umwanya umwe imbere aberamye, ntarenzaho.'}}
+  if(k==='n'&&!(ax*ay===2)){why='A knight moves in an L: two squares in a straight line, then one square to the side.';rw='Ifarashi igenda ikora L: imyanya ibiri ku murongo ugororotse, hanyuma umwanya umwe ku ruhande.'};
+  if(k==='k'&&Math.max(ax,ay)>1){why='The king is slow. It moves only one square at a time, in any direction.';rw='Umwami agenda buhoro. Yimuka umwanya umwe gusa, mu cyerekezo icyo ari cyo cyose.'};
+  const str=!dx||!dy,dia=ax===ay;
+  if(k==='r'&&!str){why=dia?'Rooks don’t move diagonally. That is the bishop’s job. Rooks go straight.':'Rooks move only in a straight line: forward, backward or sideways.';rw=dia?'Umunara ntugenda uberamye. Ako ni akazi ka musenyeri. Umunara ugenda ugororotse.':'Umunara ugenda ku murongo ugororotse gusa: imbere, inyuma cyangwa ku ruhande.'};
+  if(k==='b'&&!dia){why=str?'Bishops don’t move straight. That is the rook’s job. Bishops go diagonally.':'Bishops move only along a diagonal line.';rw=str?'Musenyeri ntagenda agororotse. Ako ni akazi k’umunara. Musenyeri agenda aberamye.':'Musenyeri agenda ku murongo uberamye gusa.'};
+  if(k==='q'&&!str&&!dia){why='The queen moves in a straight line or a diagonal line. This square is on neither.';rw='Umwamikazi agenda ku murongo ugororotse cyangwa uberamye. Uyu mwanya nturi kuri iyo mirongo.'};
+  if(!why&&'rbq'.includes(k)){const s=path();if(s>=0){why=`The ${nm} can’t jump over the ${side(b[s])===c?'':'enemy '}${NAME[low(b[s])]} on ${sq(s)}. Only knights can jump.`;rw=`${up(RN[k])} nt${sb(k)}shobora gusimbuka ${rat(b,s)}. Ifarashi ni yo yonyine isimbuka.`;marks=[s]}}
+  if(why)return{why,rw,marks};
+  // The shape is right, so the king must be the problem.
+  const G={...g,b:[...b]};G.b[t]=p;G.b[f]='';if(k==='p'&&dx&&!q)G.b[t-(w?8:-8)]='';const ks=king(G,c),A=attackers(G,ks,opp(c)),a=A[0],an=a===undefined?'a piece':`the ${NAME[low(G.b[a])]} on ${sq(a)}`,ar=a===undefined?'ikindi gikinisho':rat(G.b,a),z=sb(a===undefined?'p':low(G.b[a]));
+  if(k==='k')return{why:`Your king would be captured there, because ${an} attacks ${sq(t)}. A king may never step into danger.`,rw:`Umwami wawe yaribwa aho hantu, kuko ${ar} ${z}tera ${sq(t)}. Umwami ntajya na rimwe ahari akaga.`,marks:A};
+  if(inCheck(g,c))return{why:`Your king is in check from ${an}, and this move doesn’t stop it. Move the king, block the way, or capture the attacker.`,rw:`${up(ar)} ${z}rateye umwami wawe, kandi iyi ntambwe ntimukiza. Imura umwami, funga inzira, cyangwa urye umuteye.`,marks:[ks,...A]};
+  return{why:`This ${nm} is protecting your king. If it moves there, ${an} could capture the king.`,rw:`${up(RT[k])} ${sb(k)}rinze umwami wawe. ${up(sb(k))}ramutse ${sb(k)}havuye, ${ar} ${z}hita ${z}rya umwami.`,marks:[ks,...A]}}
+// ---- Lessons. stars: squares the piece `who` must visit. goal: mate | escape | castle | ep | promo ----
+const LESSONS=[
+{p:'p',n:['Pawn','Umusirikare'],s:['Small, but brave','Muto ariko w’intwari'],steps:[
+ {fen:'8/8/8/8/8/8/4P3/8 w',stars:'e4',who:'p',say:['Pawns walk straight ahead. On its first move a pawn can go one or two squares. Take the pawn to the star.',
+  'Abasirikare bagenda imbere bagororotse. Bwa mbere yimutse, umusirikare ashobora kujya umwanya umwe cyangwa imyanya ibiri. Jyana umusirikare ku nyenyeri.'],tip:['Try moving it backward or sideways too. Nothing breaks, and I’ll tell you why it can’t.','Gerageza no kumusubiza inyuma cyangwa ku ruhande. Nta kibi kiba, nzakubwira impamvu bidashoboka.']},
+ {fen:'8/8/8/3pp3/4P3/8/8/8 w',stars:'d5',who:'p',say:['Now a black pawn stands in the way. Pawns can’t capture straight ahead. They capture one square diagonally forward. Capture the pawn with the star.',
+  'Ubu umusirikare w’umukara ari mu nzira. Abasirikare ntibarya ikiri imbere yabo neza. Barya umwanya umwe imbere, baberamye. Rya umusirikare uriho inyenyeri.']},
+ {fen:'8/6P1/8/8/8/8/8/8 w',goal:'promo',say:['When a pawn reaches the far end of the board, it becomes a stronger piece. Take this pawn to the end and choose a queen.',
+  'Iyo umusirikare ageze ku mpera y’ikibaho, ahinduka igikinisho gikomeye. Geza uyu musirikare ku mpera maze uhitemo umwamikazi.']}]},
+{p:'r',n:['Rook','Umunara'],s:['Straight lines','Imirongo igororotse'],steps:[
+ {fen:'8/8/8/8/8/8/8/R7 w',stars:'a6 f6',who:'r',say:['The rook goes straight: forward, backward or sideways, as far as it likes. Collect both stars.',
+  'Umunara ugenda ugororotse: imbere, inyuma cyangwa ku ruhande, aho ushaka hose. Fata inyenyeri zombi.']},
+ {fen:'8/8/8/3p4/3P4/8/8/3R4 w',stars:'d7',who:'r',say:['A rook can’t jump over other pieces. Your own pawn is in the way, so find a road around it to the star.',
+  'Umunara ntushobora gusimbuka ibindi bikinisho. Umusirikare wawe ari mu nzira, shaka indi nzira ikugeza ku nyenyeri.']}]},
+{p:'b',n:['Bishop','Musenyeri'],s:['Diagonal lines','Imirongo iberamye'],steps:[
+ {fen:'8/8/8/8/8/8/8/2B5 w',stars:'g5 e7 b4',who:'b',say:['The bishop goes diagonally, as far as it likes. Collect the three stars.',
+  'Musenyeri agenda aberamye, aho ashaka hose. Fata inyenyeri eshatu.']},
+ {fen:'8/8/8/8/8/8/8/2B2B2 w',stars:'d5',who:'b',say:['A bishop stays on one color for the whole game. Only one of these two can ever reach the star. Which one?',
+  'Musenyeri aguma ku ibara rimwe umukino wose. Umwe gusa muri aba babiri ni we ushobora kugera ku nyenyeri. Ni uwuhe?']}]},
+{p:'q',n:['Queen','Umwamikazi'],s:['The strongest piece','Ukomeye kurusha abandi'],steps:[
+ {fen:'8/8/8/8/8/8/8/3Q4 w',stars:'h5 h8 a1',who:'q',say:['The queen moves like a rook and a bishop together. Collect the three stars.',
+  'Umwamikazi agenda nk’umunara na musenyeri icyarimwe. Fata inyenyeri eshatu.']},
+ {fen:'8/8/2p5/3n3b/8/8/8/3Q4 w',stars:'h5',who:'q',only:'d5',bad:['You can take that knight, but look: the pawn on c6 protects it and would capture your queen. A queen is worth 9 points and a knight only 3.','Ushobora kurya iyo farashi, ariko reba: umusirikare uri kuri c6 arayirinze kandi yahita arya umwamikazi wawe. Umwamikazi afite amanota 9, ifarashi ikagira 3 gusa.'],say:['You can capture two pieces, but only one is free. Look for the piece that nobody is protecting, and take it.',
+  'Ushobora kurya ibikinisho bibiri, ariko kimwe gusa ni cyo kitarinzwe. Shaka ikitarinzwe maze ukirye.']}]},
+{p:'n',n:['Knight','Ifarashi'],s:['The jumper','Isimbuka'],steps:[
+ {fen:'8/8/8/8/8/8/8/1N6 w',stars:'c3 d5 f6',who:'n',say:['The knight moves in an L: two squares in a straight line, then one to the side. Collect the stars.',
+  'Ifarashi igenda ikora L: imyanya ibiri ku murongo ugororotse, hanyuma umwe ku ruhande. Fata inyenyeri.']},
+ {fen:'8/8/8/8/8/8/5PPP/5RNR w',stars:'f3 e5',who:'n',say:['The knight is the only piece that can jump. Jump out over your own pawns and collect the stars.',
+  'Ifarashi ni yo yonyine ishobora gusimbuka. Simbuka abasirikare bawe maze ufate inyenyeri.']}]},
+{p:'k',n:['King','Umwami'],s:['Keep him safe','Murinde'],steps:[
+ {fen:'8/8/8/8/8/8/8/4K3 w',stars:'f2 g3',who:'k',say:['The king moves one square at a time, in any direction. Walk him to both stars.',
+  'Umwami yimuka umwanya umwe mu cyerekezo icyo ari cyo cyose. Mugeze ku nyenyeri zombi.']},
+ {fen:'3r4/8/8/8/8/8/4K3/8 w',stars:'e4',who:'k',say:['The king can never step onto a square that an enemy attacks. Walk to the star.',
+  'Umwami ntashobora kujya ku mwanya uterwa n’uwo muhanganye. Genda ugere ku nyenyeri.'],tip:['Try stepping onto the d line, where the rook is looking.','Gerageza kujya ku murongo wa d, aho umunara ureba.']}]},
+{p:'k',n:['Check','Check'],s:['Three ways out','Inzira eshatu zo kumukiza'],steps:[
+ {fen:'4r1k1/8/8/8/8/8/8/4K3 w',goal:'escape',say:['Check! The rook is attacking your king, and you must stop it now. First way out: move the king off the rook’s line.',
+  'Check! Umunara urateye umwami wawe, kandi ugomba kumukiza ubu. Inzira ya mbere: kura umwami ku murongo w’umunara.']},
+ {fen:'6k1/8/8/8/8/5R2/6PP/r6K w',goal:'escape',say:['Check again, and the king has nowhere to go. Second way out: put a piece in between to block the rook.',
+  'Check na none, kandi umwami nta ho afite ho guhungira. Inzira ya kabiri: shyira ikindi gikinisho hagati kugira ngo ufunge inzira y’umunara.']},
+ {fen:'6k1/8/8/8/1B6/8/6PP/4r2K w',goal:'escape',say:['Third way out: capture the piece that is giving check. Which of your pieces can do it?',
+  'Inzira ya gatatu: rya igikinisho giteye umwami. Ni ikihe gikinisho cyawe cyabikora?']}]},
+{p:'q',n:['Checkmate','Checkmate'],s:['How to win','Uko batsinda'],steps:[
+ {fen:'6k1/5ppp/8/8/8/8/5PPP/4R1K1 w',goal:'mate',say:['Checkmate means the king is attacked and can’t escape. That wins the game! The black king is stuck behind his own pawns. Checkmate him in one move.',
+  'Checkmate ni igihe umwami yatewe kandi adashobora guhunga. Ni bwo utsinda umukino! Umwami w’umukara yafungiwe inyuma y’abasirikare be. Mukorere checkmate mu ntambwe imwe.']},
+ {fen:'4k3/R7/8/8/8/8/5PPP/1R4K1 w',goal:'mate',say:['One rook already guards a whole row. Use the other rook to checkmate.',
+  'Umunara umwe umaze gufunga umurongo wose. Koresha undi munara ukore checkmate.']},
+ {fen:'4k3/8/4K3/8/8/8/8/Q7 w',goal:'mate',say:['A queen needs help from her king. Find the checkmate.',
+  'Umwamikazi akenera gufashwa n’umwami we. Shaka checkmate.']},
+ {fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq',goal:'mate',say:['This one happens in many first games. Your bishop and queen are aiming at the same weak pawn. Find the checkmate.',
+  'Ibi biba kenshi mu mikino ya mbere. Musenyeri n’umwamikazi bawe bombi bareba umusirikare umwe udakomeye. Shaka checkmate.']}]},
+{p:'k',n:['Stalemate','Stalemate'],s:['Don’t spoil a win','Ntupfushe ubusa intsinzi'],steps:[
+ {fen:'7k/5K2/8/8/8/6Q1/8/8 w',goal:'mate',say:['Careful! If the other king is not in check but has no legal move, the game is a draw. That is stalemate. Find a real checkmate here.',
+  'Witonde! Iyo undi mwami atari muri check ariko nta ntambwe yemewe afite, umukino urangira munganyije. Ibyo ni stalemate. Shaka checkmate nyayo hano.'],tip:['Queen to g6 looks strong. Try it and see what happens.','Umwamikazi kuri g6 asa n’aho ari byiza. Bigerageze urebe uko bigenda.']}]},
+{p:'r',n:['Castling','Castling'],s:['Hide the king','Hisha umwami'],steps:[
+ {fen:'4k3/8/8/8/8/8/5PPP/4K2R w K',goal:'castle',say:['Castling moves two pieces at once. Move the king two squares toward the rook, and the rook jumps to his other side.',
+  'Castling yimura ibikinisho bibiri icyarimwe. Imura umwami imyanya ibiri agana ku munara, maze umunara usimbukire ku rundi ruhande rwe.']},
+ {fen:'5r1k/8/8/8/8/8/PPP3PP/R3K2R w KQ',goal:'castle',say:['The king can’t castle across a square that is attacked. One side is unsafe here. Castle on the safe side.',
+  'Umwami ntashobora gukora castling anyura ku mwanya uterwa. Uruhande rumwe hano ntirwizewe. Kora castling ku ruhande rwizewe.']}]},
+{p:'p',n:['En passant','En passant'],s:['The surprise capture','Kurya gutunguranye'],steps:[
+ {fen:'4k3/3p4/8/4P3/8/8/8/4K3 b',auto:'d7d5',goal:'ep',say:['Black’s pawn just jumped two squares to land beside yours. You can capture it as if it had moved only one: go diagonally, to the square behind it. This works only right away.',
+  'Umusirikare w’umukara asimbutse imyanya ibiri agera iruhande rw’uwawe. Ushobora kumurya nk’aho yimutse umwanya umwe gusa: genda uberamye, ujye ku mwanya uri inyuma ye. Bikorwa ako kanya gusa.']}]}];
+const HOW={p:'Goes one square straight ahead, or two on its first move. Captures one square diagonally forward.',n:'Jumps in an L: two squares straight, then one to the side.',b:'Goes diagonally, as far as the way is clear.',r:'Goes straight, as far as the way is clear.',q:'Goes straight or diagonally, as far as the way is clear.',k:'Goes one square in any direction, but never into danger.'};
+const HOWR={p:'Ajya imbere umwanya umwe, cyangwa ibiri bwa mbere yimutse. Arya umwanya umwe imbere, aberamye.',n:'Isimbuka ikora L: imyanya ibiri igororotse, hanyuma umwe ku ruhande.',b:'Agenda aberamye, kugeza aho inzira ifunguye.',r:'Ugenda ugororotse, kugeza aho inzira ifunguye.',q:'Agenda agororotse cyangwa aberamye, kugeza aho inzira ifunguye.',k:'Yimuka umwanya umwe mu cyerekezo icyo ari cyo cyose, ariko ntajya ahari akaga.'};
+// Every message is written as a pair: [English, Kinyarwanda]. T() picks the one to show.
+const how=k=>[HOW[k],HOWR[k]],T=x=>Array.isArray(x)?x[S.lang==='rw'?1:0]:x,WR={w:'Umweru',b:'Umukara'},nm2=k=>[NAME[k],RN[k]];
+const PTS={p:1,n:3,b:3,r:5,q:9};
+const $=id=>document.getElementById(id),Cap=s=>s[0].toUpperCase()+s.slice(1),WHO={w:'White',b:'Black'};
+const svg=(p,c='')=>`<svg class="pc ${isW(p)?'W':'B'} ${c}" viewBox="0 0 40 40" aria-hidden="true"><use href="#g-${low(p)}"/></svg>`;
+const at=(g,s)=>`${NAME[low(g.b[s])]} on ${sq(s)}`;
+const KEY='learn-chess-v1';
+let S={lang:/^rw/i.test(navigator.language||'')?'rw':'en',mode:'learn',les:0,step:0,done:[],level:'easy',coach:true,games:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const hot=window.claude?.hot;if(hot?.data?.mode)Object.assign(S,hot.data);hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let G,hist=[],sel=-1,marks={},arrow=null,last=null,stars=[],flip=false,busy=0,over=false,pending=null,solved=false,focusSq=12,says='',timer=0;
+// ---- Drawing ----
+const board=$('board');
+board.innerHTML=Array(64).fill('<button type="button" class="sq"></button>').join('');
+const cells=[...board.children];
+const idx=i=>flip?(i>>3)*8+7-(i&7):(7-(i>>3))*8+(i&7),cell=s=>cells[flip?(rk(s))*8+7-fl(s):(7-rk(s))*8+fl(s)];
+function draw(){
+  const chk=!pending&&inCheck(G)?king(G,G.t):-1;
+  cells.forEach((c,i)=>{const s=idx(i),p=G.b[s],m=marks[s]||'',st=stars.includes(s);
+    c.className='sq '+((fl(s)+rk(s))%2?'lt':'dk')+(s===sel?' sel':'')+(last&&(last.f===s||last.t===s)?' last':'')+(s===chk?' chk':'')+(m?' '+m:'')+(p&&side(p)===G.t&&!busy&&!over&&!solved?' own':'');
+    c.dataset.s=s;c.tabIndex=s===focusSq?0:-1;
+    c.innerHTML=(p?svg(p):'')+(st?`<svg class="star ${p?'sm':''}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.8 10.2 11.2 1.5-8.2 7.7 2 11.100L20 29l-9.8 5.5 2-11.100L4 15.700l11.2-1.500z"/></svg>`:'')+((i&7)===0?`<i class="r">${rk(s)+1}</i>`:'')+(i>55?`<i class="f">${'abcdefgh'[fl(s)]}</i>`:'');
+    c.setAttribute('aria-label',sq(s)+(p?T([`, ${WHO[side(p)].toLowerCase()} ${NAME[low(p)]}`,`, ${RN[low(p)]}, ${WR[side(p)].toLowerCase()}`]):T([', empty',', nta kintu kiriho']))+(st?T([', star',', inyenyeri']):'')+(m.includes('dot')||m.includes('cap')?T([', can move here',', ushobora kujya hano']):''))});
+  const xy=s=>{const f=flip?7-fl(s):fl(s),r=flip?rk(s):7-rk(s);return[f*10+5,r*10+5]};
+  let a='';if(arrow){const[x,y]=xy(arrow[0]),[X,Y]=xy(arrow[1]),d=Math.hypot(X-x,Y-y),u=(X-x)/d,v=(Y-y)/d,bx=X-u*4,by=Y-v*4;a=`<path d="M${x} ${y}L${bx} ${by}" stroke="#e0325c" stroke-width="1.7" stroke-linecap="round"/><path d="M${X} ${Y}L${bx-v*2.6} ${by+u*2.6}L${bx+v*2.6} ${by-u*2.6}z" fill="#e0325c"/>`}
+  $('arrow').innerHTML=a;panel()}
+let msg=[['',''],'',''],acts=[];
+function say(h,t='',kind=''){msg=[h,t,kind];drawSay()}
+function drawSay(){const[h,t,kind]=msg,L=LESSONS[S.les];$('say').innerHTML=(S.mode==='learn'?`<small>${T(L.n)}, ${T(['part','igice cya'])} ${S.step+1} ${T(['of','kuri'])} ${L.steps.length}</small>`:'')+`<b>${T(h)}</b>${T(t)?`<span>${T(t)}</span>`:''}`;$('coach').className=kind}
+function actions(a){acts=a;drawActs()}
+function drawActs(){$('acts').innerHTML=acts.map(([id,t,fn,c])=>`<button type="button" id="${id}" class="${c||''}">${T(t)}</button>`).join('');acts.forEach(([id,t,fn])=>$(id).onclick=fn)}
+function speak(l){S.lang=l;save();document.documentElement.lang=l;document.title=T(['Learn chess','Iga Chess']);document.querySelectorAll('[data-rw]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=l==='rw'?e.dataset.rw:e.dataset.en});
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===l));
+  $('ref').innerHTML=['p','n','b','r','q','k'].map(k=>`<li>${svg(k.toUpperCase())}<div><h3>${Cap(T(nm2(k)))}</h3><b>${PTS[k]?pts(k):T(['Lose him, lose the game','Iyo umubuze, uratsindwa'])}</b><p>${T(how(k))}</p></div></li>`).join('');drawSay();drawActs();draw()}
+const pts=k=>T([PTS[k]+' point'+(PTS[k]>1?'s':''),PTS[k]>1?'amanota '+PTS[k]:'inota 1']);
+function panel(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  const L=S.mode==='learn';$('lessons').hidden=!L;$('setup').hidden=L;$('lvl').hidden=S.mode!=='cpu';
+  if(L){$('lessons').innerHTML=`<h2>${T(['Lessons','Amasomo'])}</h2><ol>`+LESSONS.map((l,i)=>`<li><button type="button" data-l="${i}" ${i===S.les?'aria-current="true"':''}>${svg(l.p.toUpperCase())}<span>${T(l.n)}<small>${T(S.done.includes(i)?['Done','Ryarangiye']:l.s)}</small></span>${S.done.includes(i)?'<svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>':''}</button></li>`).join('')+'</ol>';
+    $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.les=+b.dataset.l;S.step=0;lesson();if(innerWidth<860)$('play').scrollIntoView({block:'start'})}}}
+  else{const lost=c=>{const n={p:8,n:2,b:2,r:2,q:1},o=[];for(const k of'qrbnp'){const have=G.b.filter(x=>x===(c==='w'?k.toUpperCase():k)).length;for(let i=have;i<n[k];i++)o.push(svg(c==='w'?k.toUpperCase():k))}return o.join('')||`<em>${T(['nothing yet','nta kirimo'])}</em>`};
+    $('taken').innerHTML=`<p>${T(['White has captured','Ibyo Umweru yariye'])}</p><div>${lost('b')}</div><p>${T(['Black has captured','Ibyo Umukara yariye'])}</p><div>${lost('w')}</div>`;
+    document.querySelectorAll('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.level));$('warn').checked=S.coach}}
+// ---- Choosing a piece and trying a move ----
+const listR=l=>listSq(l).replace(' or ',' cyangwa ');
+const listSq=l=>{const a=[...new Set(l.map(m=>sq(m.t)))];return a.length<2?a[0]:a.slice(0,-1).join(', ')+' or '+a.at(-1)};
+function moves(s){return legal(G).filter(m=>m.f===s)}
+function show(s,cls={}){marks={};for(const m of moves(s))marks[m.t]=m.c?'cap':'dot';for(const k in cls)marks[k]=(marks[k]||'')+' '+cls[k]}
+function pick(s){sel=s;focusSq=s;arrow=null;const p=G.b[s],l=moves(s);show(s);const k=low(p);
+  if(l.length)say([`${Cap(NAME[k])}${PTS[k]?` (${PTS[k]} point${PTS[k]>1?'s':''})`:''}`,`${Cap(RN[k])}${PTS[k]?PTS[k]>1?` (amanota ${PTS[k]})`:' (inota 1)':''}`],[HOW[k]+(S.mode==='learn'?'':` From here it can go to ${l.length>6?'any marked square':listSq(l)}.`),HOWR[k]+(S.mode==='learn'?'':` Ubu ${sb(k)}shobora kujya ${l.length>6?'ku mwanya wose uriho ikimenyetso':'kuri '+listR(l)}.`)]);
+  else stuck(s);draw()}
+function movable(){marks={};for(const m of legal(G))marks[m.f]='glow'}
+function stuck(s){const p=G.b[s],k=low(p),chk=inCheck(G);movable();sel=s;marks[s]='bad';
+  const why=pseudo(G).some(m=>m.f===s)?['If it moved, your king would be open to attack.',`${up(sb(k))}ramutse ${sb(k)}havuye, umwami wawe yaterwa.`]:k==='k'?['Every square around him is blocked or attacked.','Imyanya yose imukikije irafunze cyangwa iraterwa.']:['Other pieces are blocking its way.','Ibindi bikinisho bifunze inzira.'];
+  say(chk?[`That ${NAME[k]} can’t help your king`,`${up(RT[k])} nt${sb(k)}shobora gukiza umwami`]:[`This ${NAME[k]} can’t move right now`,`${up(RT[k])} nt${sb(k)}shobora kwimuka ubu`],chk?['You are in check. Use one of the glowing pieces to save the king.','Uri muri check. Koresha kimwe mu bikinisho byaka kugira ngo ukize umwami.']:[why[0]+' Try one of the glowing pieces.',why[1]+' Gerageza kimwe mu bikinisho byaka.'],'no')}
+function tap(s){if(busy||over||solved||pending)return;const p=G.b[s];
+  if(sel<0){if(!p){movable();say(['That square is empty','Uwo mwanya nta kintu kiriho'],['Tap one of the glowing pieces to see where it can go.','Kanda kimwe mu bikinisho byaka urebe aho cyajya.'],'no');return draw()}
+    if(side(p)!==G.t){movable();say([`That is a ${WHO[side(p)].toLowerCase()} piece`,`Icyo ni igikinisho cy’${WR[side(p)].toLowerCase()}`],[`It’s ${WHO[G.t]}’s turn. Tap a glowing piece.`,`Ubu hatahiwe ${WR[G.t]}. Kanda igikinisho cyaka.`],'no');return draw()}return pick(s)}
+  if(s===sel){sel=-1;marks={};arrow=null;say(S.mode==='learn'?cur().say:['Choose a piece to move','Hitamo igikinisho wimura'],S.mode==='learn'?cur().tip||'':['Think about what your opponent wants to do next.','Tekereza icyo uwo muhanganye ashaka gukora.']);return draw()}
+  const own=p&&side(p)===G.t,castle=own&&low(p)==='r'&&low(G.b[sel])==='k';if(own&&!castle)return pick(s);go(sel,s)}
+function go(f,t){const l=moves(f).filter(m=>m.t===t);
+  if(!l.length){const w=whyNot(G,f,t),ok=moves(f),n=NAME[low(G.b[f])];sel=f;const c={[t]:'bad'};for(const x of w.marks)if(x!==t)c[x]='why';show(f,c);arrow=null;
+    if(!ok.length){movable();marks[t]='bad';for(const x of w.marks)if(x!==t)marks[x]='why'}
+    const kk=low(G.b[f]);say([`Not there. ${w.why}`,`Aho ntibishoboka. ${w.rw}`],ok.length?[`Instead, this ${n} can go to ${listSq(ok)}. Look for the marks on the board.`,`Ahubwo, ${RT[kk]} ${sb(kk)}shobora kujya kuri ${listR(ok)}. Reba ibimenyetso ku kibaho.`]:[`This ${n} can’t move at all right now. Try a glowing piece.`,`${up(RT[kk])} nt${sb(kk)}shobora kwimuka na gato ubu. Gerageza igikinisho cyaka.`],'no');
+    draw();const b=cell(t);b.classList.add('shake');return}
+  if(l.length>1)return promote(l);attempt(l[0])}
+function promote(l){busy=1;say(['Your pawn made it! What should it become?','Umusirikare wawe yagezeyo! Ahinduke iki?'],['The queen is the strongest, so most players choose her.','Umwamikazi ni we ukomeye cyane, ni yo mpamvu benshi ari we bahitamo.'],'yes');
+  actions(l.map(m=>['p-'+m.p,nm2(m.p).map(x=>svg(G.t==='w'?m.p.toUpperCase():m.p)+Cap(x)),()=>{busy=0;attempt(m)},'pick']));marks={[l[0].t]:'dot'};draw()}
+function apply(m){hist.push({f:fen(G),last,k:posKey(G)});const u=make(G,m);last={f:m.f,t:m.t};sel=-1;marks={};arrow=null;focusSq=m.t;return u}
+function attempt(m){if(S.mode==='learn')return learnMove(m);
+  if(S.coach){const w=warning(m);if(w){pending=m;sel=-1;marks={[m.t]:'bad',[m.f]:'why'};for(const x of w.marks)marks[x]='why';arrow=w.arrow;
+    say(['Wait! '+w.h[0],'Tegereza! '+w.h[1]],w.t,'no');actions([['back',['Take it back','Yisubize'],()=>{pending=null;arrow=null;marks={};pick(m.f);base()},'main'],['better',['Show a better move','Nyereka intambwe nziza'],()=>{pending=null;hint(w.best,w.top)}],['anyway',['Move anyway','Kina uko biri'],()=>{pending=null;play(m)}]]);return draw()}}
+  play(m)}
+// ---- Coach: is this legal move a mistake? ----
+function warning(m){const L=scoreAll(G,2,1500),b=L[0],x=L.find(y=>y.m.f===m.f&&y.m.t===m.t&&y.m.p===m.p);if(!x||b.v-x.v<170||x.v>900)return null;
+  const me=G.t,foe=WHO[opp(me)],fr=WR[opp(me)],nm=NAME[low(G.b[m.f])],g=parse(fen(G));make(g,m);const R=scoreAll(g,2,900);
+  if(!R.length)return{h:['That is stalemate, so the game would be a draw.','Iyo ni stalemate, umukino warangira munganyije.'],t:[`${foe} would have no legal move but would not be in check. You are winning, so keep playing for checkmate.`,`${fr} nta ntambwe yemewe yaba afite ariko ntiyaba ari muri check. Uri gutsinda, komeza ushake checkmate.`],marks:[],best:b.m,top:b.v,arrow:null};
+  const r=R[0].m,v=R[0].v,arrow=[r.f,r.t];
+  if(v>90000)return{h:[`${foe} could checkmate you after this.`,`Nyuma y’ibi, ${fr} ashobora kugukorera checkmate.`],t:[`The ${at(g,r.f)} could go to ${sq(r.t)} and win the game. Protect your king first.`,`${up(rat(g.b,r.f))} ${sb(low(g.b[r.f]))}shobora kujya kuri ${sq(r.t)}, maze ${fr} agatsinda umukino. Banza urinde umwami wawe.`],marks:[r.f],best:b.m,top:b.v,arrow};
+  if(b.v>90000)return{h:['You can checkmate right now!','Ushobora gukora checkmate nonaha!'],t:['This move lets the king get away. Look for a way to attack him that leaves no escape.','Iyi ntambwe ituma umwami acika. Shaka uko wamutera ku buryo adashobora guhunga.'],marks:[],best:b.m,top:b.v,arrow:null};
+  if(r.c){const a=at(g,r.f),cv=VAL[low(r.c)],av=VAL[low(g.b[r.f])],z=parse(fen(g));make(z,r);const re=attackers(z,r.t,me).length>0,tail=!re?['You could not capture back.','Ntushobora kwishyura.']:av<cv?[`Even if you capture back, you lose a ${NAME[low(r.c)]} for only a ${NAME[low(g.b[r.f])]}.`,`Nubwo wakwishyura, waba utanze ${RN[low(r.c)]} ukabona ${RN[low(g.b[r.f])]} gusa.`]:['You would lose material in the exchange.','Muri uko guhererekanya ni wowe wahomba.'],ak=sb(low(g.b[r.f])),ck=low(r.c);
+    if(r.t===m.t)return{h:[`The ${a} could capture your ${NAME[low(r.c)]} there.`,`${up(rat(g.b,r.f))} ${ak}shobora kurya ${yo(ck)} aho hantu.`],t:tail,marks:[r.f],best:b.m,top:b.v,arrow};
+    return{h:[`Your ${NAME[low(r.c)]} on ${sq(r.e?r.t+(g.t==='w'?-8:8):r.t)} is in danger.`,`${up(yo(ck))} ${ck==='n'?'iri':'uri'} kuri ${sq(r.e?r.t+(g.t==='w'?-8:8):r.t)} ${sb(ck)}ri mu kaga.`],t:[`After this move, the ${a} could capture it. ${tail[0]}`,`Nyuma y’iyi ntambwe, ${rat(g.b,r.f)} ${ak}shobora kurya ${RN[ck]} ${ck==='n'?'yawe':'wawe'}. ${tail[1]}`],marks:[r.f],best:b.m,top:b.v,arrow}}
+  if(b.m.c)return{h:['You are missing something good.','Hari ikintu cyiza utabonye.'],t:[`You can win a ${NAME[low(b.m.c)]} on this turn. Look at which enemy pieces nobody is protecting.`,`Ushobora kurya ${RN[low(b.m.c)]} ubu. Reba ibikinisho by’uwo muhanganye bitarinzwe.`],marks:[],best:b.m,top:b.v,arrow:null};
+  return{h:[`This lets ${foe} win something.`,`Ibi bituma ${fr} yunguka.`],t:[`Watch the ${at(g,r.f)}. It wants to go to ${sq(r.t)} and attack you.`,`Witondere ${rat(g.b,r.f)}. ${up(sb(low(g.b[r.f])))}rashaka kujya kuri ${sq(r.t)} ngo ${sb(low(g.b[r.f]))}gutere.`],marks:[r.f],best:b.m,top:b.v,arrow}}
+function reason(m,v){const k=low(G.b[m.f]),g=parse(fen(G)),me=G.t,home=me==='w'?0:7;const wasHit=attackers(G,m.f,opp(me)).length>0;make(g,m);const foes=attackers(g,m.t,opp(me));
+  if(inCheck(g)&&!legal(g).length)return['It is checkmate!','Ni checkmate!'];
+  if(inCheck(G))return['It saves your king from check.','Bikura umwami wawe muri check.'];
+  if(m.p)return['Your pawn becomes a queen.','Umusirikare wawe ahinduka umwamikazi.'];
+  if(m.c)return[`It captures the ${NAME[low(m.c)]}${foes.length?'.':', and nobody can capture back.'}`,`Birya ${RN[low(m.c)]}${foes.length?'.':', kandi nta wushobora kwishyura.'}`];
+  if(m.cs)return['It hides your king in a safe corner and brings the rook into the game.','Bihisha umwami wawe mu nguni yizewe kandi bikinjiza umunara mu mukino.'];
+  if(inCheck(g))return['It gives check, so your opponent must answer it.','Bitanga check, uwo muhanganye agomba guhita akiza umwami.'];
+  if(wasHit&&!foes.length&&k!=='k')return[`Your ${NAME[k]} is under attack, and this moves it to safety.`,`${up(yo(k))} ${sb(k)}ratewe, iyi ntambwe ${k==='n'?'irayikiza':k==='r'?'irawukiza':'iramukiza'}.`];
+  if('nb'.includes(k)&&rk(m.f)===home)return[`It brings your ${NAME[k]} into the game, where it can help.`,`Byinjiza ${yo(k)} mu mukino, aho ${sb(k)}shobora gufasha.`];
+  if(k==='p'&&fl(m.t)>1&&fl(m.t)<6&&hist.length<16)return['It takes space in the center and opens the way for other pieces.','Bifata umwanya hagati mu kibaho kandi bigafungurira inzira ibindi bikinisho.'];
+  const hit=legal({...g,t:me,e:-1,b:[...g.b]},true).find(x=>x.f===m.t&&x.c&&VAL[low(x.c)]>VAL[k]);if(hit)return[`It attacks the ${NAME[low(hit.c)]} on ${sq(hit.t)}.`,`Bitera ${rat(g.b,hit.t)}.`];
+  return k==='p'?['It is a safe pawn move that gains space.','Ni intambwe yizewe y’umusirikare yongera umwanya wawe.']:[`It puts your ${NAME[k]} on a better square.`,`Bishyira ${yo(k)} ahantu heza kurushaho.`]}
+function hint(m,v){if(!m){const L=scoreAll(G,3,900);m=L[0].m;v=L[0].v}sel=m.f;show(m.f);arrow=[m.f,m.t];say([`Try the ${at(G,m.f)} to ${sq(m.t)}`,`Gerageza kwimurira ${rat(G.b,m.f)} kuri ${sq(m.t)}`],reason(m,v),'yes');base();draw()}
+// ---- Playing a game ----
+function base(){actions(S.mode==='learn'?[['hint',['Show me','Nyereka'],lessonHint],['again',['Start again','Ongera utangire'],lesson]]:[['hint',['Give me a hint','Mpa inama'],()=>{if(!busy&&!over)hint()},'main'],['undo',['Undo','Subira inyuma'],undo],['new',['New game','Umukino mushya'],newGame],['turn',['Turn board','Hindukiza ikibaho'],()=>{flip=!flip;draw()}]])}
+function store(){S.games[S.mode]={f:fen(G),h:hist.slice(-60),last};save()}
+function ended(){const none=!legal(G).length,reps=hist.filter(h=>h.k===posKey(G)).length;let h='',t='';
+  if(none&&inCheck(G)){const w=WHO[opp(G.t)];h=[`Checkmate! ${S.mode==='cpu'?(G.t==='b'?'You win!':'The computer wins.'):w+' wins!'}`,`Checkmate! ${S.mode==='cpu'?(G.t==='b'?'Watsinze!':'Mudasobwa iratsinze.'):WR[opp(G.t)]+' aratsinze!'}`];t=S.mode==='cpu'&&G.t==='w'?['Every player loses many games while learning. Press Undo to go back and try another way.','Umukinnyi wese atsindwa kenshi akiga. Kanda Subira inyuma ugerageze ubundi buryo.']:['The king is attacked and has no way out.','Umwami yatewe kandi nta ho yahungira.']}
+  else if(none){h=['Stalemate. The game is a draw.','Stalemate. Umukino urangiye munganyije.'];t=[`${WHO[G.t]} is not in check but has no legal move.`,`${WR[G.t]} ntari muri check ariko nta ntambwe yemewe afite.`]}
+  else if(bare(G)){h=['Draw.','Munganyije.'];t=['There are not enough pieces left to checkmate.','Ibikinisho bisigaye ntibihagije ngo bikore checkmate.']}
+  else if(reps>=2){h=['Draw.','Munganyije.'];t=['The same position has come up three times.','Ibikinisho byongeye guhagarara kimwe inshuro eshatu.']}
+  else if(G.h>=100){h=['Draw.','Munganyije.'];t=['Fifty moves each have passed with no capture and no pawn move.','Hashize intambwe mirongo itanu kuri buri wese nta gikinisho kiriwe kandi nta musirikare wimutse.']}
+  if(h){over=true;say(h,t,none&&inCheck(G)&&!(S.mode==='cpu'&&G.t==='w')?'yes':'')}return!!h}
+const TIPS=[['Start with a pawn in the center. It opens the way for your bishop and queen.','Tangiza umusirikare wo hagati. Afungurira inzira musenyeri n’umwamikazi.'],
+ ['Bring out your knights and bishops before you move the same piece twice.','Sohora amafarashi na ba musenyeri mbere yo kwimura igikinisho kimwe kabiri.'],
+ ['Castle early so your king is safe.','Kora castling hakiri kare kugira ngo umwami wawe atekane.'],
+ ['Don’t hurry with your queen. She can be chased by small pieces.','Ntukihutishe umwamikazi. Ibikinisho bito bishobora kumwirukankana.'],
+ ['Before you move, ask: what does my opponent want to do?','Mbere yo kwimura, ibaze uti: uwo duhanganye arashaka gukora iki?'],
+ ['Connect your rooks by moving the pieces between them.','Huza iminara yawe wimura ibikinisho biri hagati yayo.'],
+ ['Look for enemy pieces that nobody is protecting.','Shaka ibikinisho by’uwo muhanganye bitarinzwe.']];
+function danger(){ // my most valuable piece that the opponent could win now
+  const me=G.t;let o=null;for(let s=0;s<64;s++){const p=G.b[s];if(!p||side(p)!==me||low(p)==='k')continue;const A=attackers(G,s,opp(me));if(!A.length)continue;
+    const a=A.sort((x,y)=>(VAL[low(G.b[x])]||1e4)-(VAL[low(G.b[y])]||1e4))[0],av=VAL[low(G.b[a])]||1e4,D=attackers(G,s,me).length,v=VAL[low(p)];
+    if((!D||av<v-20)&&!(D&&av>9e3)&&(!o||v>o.v))o={s,a,v}}return o}
+function turnTalk(intro){const d=S.coach&&!inCheck(G)&&danger(),now=[`${WHO[G.t]}’s turn.`,`Hatahiwe ${WR[G.t]}.`];
+  if(inCheck(G)){const a=attackers(G,king(G,G.t),opp(G.t)),z=low(G.b[a[0]]);for(const x of a)marks[x]='why';say([`${intro?intro[0]+' ':''}${WHO[G.t]}’s king is in check!`,`${intro?intro[1]+' ':''}Umwami w’${WR[G.t].toLowerCase()} ari muri check!`],[`The ${at(G,a[0])} attacks him. Move the king, block the way, or capture the attacker.`,`${up(rat(G.b,a[0]))} ${sb(z)}ramuteye. Imura umwami, funga inzira, cyangwa urye umuteye.`],'no')}
+  else if(d){marks[d.s]='why';const z=low(G.b[d.a]),y=low(G.b[d.s]);say(intro||now,[`Careful: the ${at(G,d.a)} is attacking your ${at(G,d.s)}.`,`Witonde: ${rat(G.b,d.a)} ${sb(z)}rateye ${yo(y)} ${y==='n'?'iri':'uri'} kuri ${sq(d.s)}.`])}
+  else say(intro||now,S.coach?TIPS[Math.min(hist.length>>1,99)%TIPS.length]:'')}
+function play(m){const k=low(G.b[m.f]),n=NAME[k];apply(m);base();store();if(ended())return draw();
+  if(S.mode==='cpu'&&G.t==='b'){busy=1;say(['The computer is thinking…','Mudasobwa iratekereza…'],'');draw();clearTimeout(timer);timer=setTimeout(reply,450)}
+  else{turnTalk([`${WHO[opp(G.t)]} moved the ${n} to ${sq(m.t)}. ${WHO[G.t]}’s turn.`,`${WR[opp(G.t)]} yimuriye ${RN[k]} kuri ${sq(m.t)}. Hatahiwe ${WR[G.t]}.`]);draw()}}
+function reply(){if(S.mode!=='cpu')return;const m=cpuMove(G,S.level),k=low(G.b[m.f]),n=NAME[k],c=m.c;apply(m);busy=0;store();if(!ended())turnTalk(m.cs?['The computer castled.','Mudasobwa ikoze castling.']:[`The computer moved its ${n} to ${sq(m.t)}${c?` and captured your ${NAME[low(c)]}`:''}.`,`Mudasobwa yimuriye ${RN[k]} kuri ${sq(m.t)}${c?` irya ${yo(low(c))}`:''}.`]);draw()}
+function undo(){if(busy||pending||!hist.length)return;let h=hist.pop();if(S.mode==='cpu')while(h.f.split(' ')[1]!=='w'&&hist.length)h=hist.pop();G=parse(h.f);last=h.last;over=false;sel=-1;marks={};arrow=null;say(['OK, we went back.','Sawa, twasubiye inyuma.'],['Think again and try another move.','Ongera utekereze ugerageze indi ntambwe.']);store();base();draw()}
+function newGame(){clearTimeout(timer);G=parse(START);hist=[];reset();store();base();turnTalk(S.mode==='cpu'?['New game. You play White, so you go first.','Umukino mushya. Ukina n’umweru, ni wowe ubanza.']:['New game. White goes first.','Umukino mushya. Umweru ni wo ubanza.']);draw()}
+function reset(){sel=-1;marks={};arrow=null;last=null;busy=0;over=false;pending=null;solved=false;stars=[];focusSq=12}
+function open(mode){clearTimeout(timer);S.mode=mode;reset();flip=false;if(mode==='learn')return lesson();
+  const o=S.games[mode];if(!o)return newGame();G=parse(o.f);hist=o.h||[];last=o.last;base();save();
+  if(!ended()){if(mode==='cpu'&&G.t==='b'){busy=1;say(['The computer is thinking…','Mudasobwa iratekereza…']);timer=setTimeout(reply,450)}else turnTalk(hist.length?['Welcome back. Your game is still here.','Murakaza neza. Umukino wawe uracyahari.']:['White goes first.','Umweru ni wo ubanza.'])}draw()}
+// ---- Lessons ----
+const cur=()=>LESSONS[S.les].steps[S.step];
+function lesson(){reset();flip=false;hist=[];clearTimeout(timer);const c=cur(),L=LESSONS[S.les];G=parse(c.fen);stars=(c.stars||'').split(' ').filter(Boolean).map(un);save();base();
+  say(c.say,c.tip||'');
+  if(c.auto){busy=1;timer=setTimeout(()=>{const m=legal(G).find(m=>sq(m.f)+sq(m.t)===c.auto);make(G,m);last={f:m.f,t:m.t};busy=0;draw()},900)}draw()}
+function win(t){solved=true;const L=LESSONS[S.les],more=S.step<L.steps.length-1,lastL=S.les===LESSONS.length-1;if(!more&&!S.done.includes(S.les))S.done.push(S.les);save();
+  say(t,more?['Ready for the next part?','Witeguye igice gikurikira?']:lastL?['That was the last lesson. You are ready for a real game!','Iryo ni ryo somo rya nyuma. Witeguye umukino nyawo!']:[`You finished the ${L.n[0].toLowerCase()} lesson.`,`Urangije isomo: ${L.n[1]}.`],'yes');
+  actions([more?['next',['Next part','Igice gikurikira'],()=>{S.step++;lesson()},'main']:lastL?['next',['Play a game','Kina umukino'],()=>open('cpu'),'main']:['next',[0,1].map(i=>['Next lesson: ','Isomo rikurikira: '][i]+LESSONS[S.les+1].n[i]),()=>{S.les++;S.step=0;lesson()},'main'],['again',['Do it again','Ongera ubikore'],lesson]]);draw()}
+function retry(h,t,m){arrow=null;say(h,t,'no');draw();busy=1;actions([['back',['Take it back','Yisubize'],()=>{const x=hist.pop();G=parse(x.f);last=x.last;busy=0;sel=-1;marks={};base();say(cur().say,cur().tip||'');draw()},'main']])}
+function learnMove(m){const c=cur(),who=low(G.b[m.f]);
+  if(c.only&&sq(m.t)===c.only){apply(m);marks={[un('c6')]:'why'};return retry(['That piece is protected.','Icyo gikinisho kirarinzwe.'],c.bad)}
+  apply(m);
+  if(c.goal){const mate=inCheck(G)&&!legal(G).length;
+    if(c.goal==='mate'){if(mate)return win(['Checkmate! Well done.','Checkmate! Wakoze neza cyane.']);const L=legal(G),k=king(G,'b');
+      if(!L.length)return retry(['Oh no, stalemate!','Oya we, stalemate!'],['The black king is not in check, but he has no square to go to. The game ends in a draw, and you were winning.','Umwami w’umukara ntari muri check, ariko nta mwanya afite wo kujyamo. Umukino urangiye munganyije, kandi wari ugiye gutsinda.']);
+      const e=L.find(x=>x.f===k),x=L[0];if(inCheck(G)){marks[(e||x).t]='why';return retry(['Check, but not checkmate.','Ni check, ariko si checkmate.'],e?[`The king can escape to ${sq(e.t)}.`,`Umwami ashobora guhungira kuri ${sq(e.t)}.`]:x.c?[`Black can capture your piece with the ${at(G,x.f)}.`,`Umukara ashobora kurya igikinisho cyawe akoresheje ${rat(G.b,x.f)}.`]:[`Black can block with the ${at(G,x.f)}.`,`Umukara ashobora gufunga inzira akoresheje ${rat(G.b,x.f)}.`])}
+      return retry(['That doesn’t attack the king.','Ibyo ntibiteye umwami.'],['Checkmate must start with a check. Find a move that attacks him and leaves no escape.','Checkmate igomba gutangirira kuri check. Shaka intambwe imutera kandi ntimusigire aho ahungira.'])}
+    if(c.goal==='escape')return win(['Safe! Your king is out of check.','Arakize! Umwami wawe avuye muri check.']);
+    if(c.goal==='castle')return m.cs?win(['You castled! Your king is safe, and your rook has joined the game.','Ukoze castling! Umwami wawe aratekanye, n’umunara wawe winjiye mu mukino.']):retry(['That move is allowed, but it isn’t castling.','Iyo ntambwe iremewe, ariko si castling.'],['Move the king two squares toward a rook in one go.','Imura umwami imyanya ibiri icyarimwe agana ku munara.']);
+    if(c.goal==='ep')return m.e?win(['En passant! You captured the pawn as it passed by.','En passant! Uriye umusirikare akunyuraho.']):retry(['Now the chance is gone.','Ubu amahirwe arashize.'],['En passant works only on the very next move. Take it back and capture diagonally, behind the black pawn.','En passant ikorwa gusa ku ntambwe ihita ikurikira. Yisubize, urye uberamye, inyuma y’umusirikare w’umukara.']);
+    if(c.goal==='promo')return win(m.p==='q'?['A new queen! Pawns can become heroes.','Umwamikazi mushya! Abasirikare bashobora kuba intwari.']:[`A new ${NAME[m.p]}! Most of the time a queen is better, but it’s your choice.`,`Ubonye ${RN[m.p]}! Akenshi umwamikazi ni we mwiza, ariko ni wowe uhitamo.`])}
+  G.t='w';G.e=-1;if(who===c.who&&stars.includes(m.t))stars=stars.filter(s=>s!==m.t);else if(stars.includes(m.t)){return retry(['That’s the wrong piece for this star.','Icyo si cyo gikinisho cy’iyi nyenyeri.'],[`Use the ${NAME[c.who]}.`,`Koresha ${RN[c.who]}.`])}
+  if(!stars.length)return win([['You got it!','Wabikoze!'],['Well done!','Wakoze neza!'],['Exactly right!','Ni byo rwose!']][(S.les+S.step)%3]);
+  if(!route(c))return retry(['Now you can’t reach the star.','Ubu ntushobora kugera ku nyenyeri.'],['Take it back and try another way.','Yisubize ugerageze indi nzira.']);
+  say([`Good move. ${stars.length===1?'One more star':'Keep going: '+stars.length+' stars left'}.`,`Intambwe nziza. ${stars.length===1?'Hasigaye inyenyeri imwe':'Komeza: hasigaye inyenyeri '+stars.length}.`],how(c.who));draw()}
+function route(c){ // shortest way for the lesson piece to the nearest star
+  const g0=fen(G),seen=new Set([g0]);let q=[[parse(g0),null]];for(let d=0;d<6&&q.length;d++){const n=[];for(const[g,first]of q)for(const m of legal(g)){if(low(g.b[m.f])!==c.who||sq(m.t)===c.only)continue;if(stars.includes(m.t))return first||m;const x=parse(fen(g));make(x,m);x.t='w';x.e=-1;const k=fen(x);if(!seen.has(k)){seen.add(k);n.push([x,first||m])}}q=n}return null}
+function lessonHint(){if(busy||solved)return;const c=cur(),L=legal(G);let m;
+  if(c.goal==='mate')m=L.find(x=>{const u=make(G,x),y=inCheck(G)&&!legal(G).length;unmake(G,x,u);return y});
+  else if(c.goal)m=L.find(x=>c.goal==='castle'?x.cs:c.goal==='ep'?x.e:c.goal==='promo'?x.p==='q':true);else m=route(c);
+  if(m){sel=m.f;show(m.f);arrow=[m.f,m.t];say([`Move the ${at(G,m.f)} to ${sq(m.t)}`,`Imurira ${rat(G.b,m.f)} kuri ${sq(m.t)}`],how(low(G.b[m.f])),'yes');draw()}}
+// ---- Touch, mouse and keyboard ----
+let drag=null,skip=false;
+board.addEventListener('pointerdown',e=>{const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button)return;drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
+  drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-62%)`});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();skip=true;setTimeout(()=>skip=false,60);cell(d.s).classList.remove('lift');if(e.type==='pointercancel')return;
+  const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.sq');if(!c||+c.dataset.s===d.s)return;go(d.s,+c.dataset.s)};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+board.addEventListener('click',e=>{const c=e.target.closest('.sq');if(c&&!skip){focusSq=+c.dataset.s;tap(focusSq)}});
+board.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const z=flip?-1:1,f=fl(focusSq)+d[0]*z,r=rk(focusSq)+d[1]*z;if(on(f,r)){cell(focusSq).tabIndex=-1;focusSq=r*8+f;cell(focusSq).tabIndex=0;cell(focusSq).focus()}});
+$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==S.mode)open(b.dataset.m)};
+$('lvl').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.level=b.dataset.v;save();panel()}};
+$('warn').onchange=e=>{S.coach=e.target.checked;save()};
+$('lang').onclick=e=>{const b=e.target.closest('[data-g]');if(b)speak(b.dataset.g)};
+open(S.mode);speak(S.lang);
+}</script>
+</body></html>
