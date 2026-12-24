@@ -504,7 +504,7 @@ function panel(){fsLabel();sndLabel();
     $('taken').innerHTML=cap('w','b')+cap('b','w');
     $('names').hidden=S.mode!=='two';for(const c of'wb'){const el=$('n'+c);if(document.activeElement!==el)el.value=S.names[c]||'';el.placeholder=T(c==='w'?['White player','Umukinnyi w’umweru']:['Black player','Umukinnyi w’umukara'])}
     const ty=S.tally[S.mode],tn=c=>S.mode==='cpu'?T(c==='w'?['You','Wowe']:['Computer','Mudasobwa']):WN(c);
-    $('score').innerHTML=`<span>${T(['Score','Amanota'])}</span><b>${tn('w')} <i>${ty.w}</i></b><b>${tn('b')} <i>${ty.b}</i></b><b>${T(['Draws','Kunganya'])} <i>${ty.d}</i></b><button type="button" id="zero">${T(['Reset','Siba'])}</button>`;$('zero').onclick=()=>{S.tally[S.mode]={w:0,b:0,d:0};save();panel()}
+    $('score').innerHTML=`<span>${T(['Score','Amanota'])}</span><b>${tn('w')} <i>${ty.w}</i></b><b>${tn('b')} <i>${ty.b}</i></b><b>${T(['Draws','Kunganya'])} <i>${ty.d}</i></b><button type="button" id="zero">${T(['Reset score','Siba amanota'])}</button>`;$('zero').onclick=()=>{S.tally[S.mode]={w:0,b:0,d:0};save();panel()}
     document.querySelectorAll('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.level));$('warn').checked=S.coach;$('dots').checked=S.dots!==false}}
 // ---- Choosing a piece and trying a move ----
 const listR=l=>listSq(l).replace(' or ',' cyangwa ');
