@@ -105,6 +105,7 @@ body.full #say{min-height:0}body.full #coach{padding:10px 14px;grid-template-col
 #win{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#25183680;border-radius:6px;padding:10px}
 #win .card{background:var(--wh);border-radius:18px;padding:18px 20px;text-align:center;display:grid;gap:6px;justify-items:center;max-width:94%;box-shadow:0 8px 0 #2c1033;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
 #win .kg{display:flex}#win .kg .pc{width:clamp(56px,12vw,84px)}#win b{font:800 clamp(24px,4.500vw,36px)/1.05 "Baloo 2",sans-serif}#win>.card>div:last-child{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+#stest{position:fixed;inset:0;z-index:30;background:#25183699;display:grid;place-items:center;padding:16px}#stest .card{background:var(--wh);border-radius:18px;padding:18px;max-width:520px;width:100%;display:grid;gap:10px}#stest .row{display:flex;flex-wrap:wrap;gap:8px}#stest .row button{flex:1}#stest dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}#stest dt{font-weight:800}#stest dd{margin:0;overflow-wrap:anywhere}
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:20}
 .plus{position:fixed;z-index:21;pointer-events:none;font:800 34px/1 "Baloo 2",sans-serif;color:#fff;-webkit-text-stroke:3px #251836;paint-order:stroke fill;transform:translate(-50%,-50%);animation:rise 1.05s ease-out forwards}.plus.bad{color:#f0607a}
 @keyframes rise{20%{transform:translate(-50%,-90%) scale(1.25)}to{transform:translate(-50%,-190%);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -394,13 +395,31 @@ const SFX={move:[[520,0,.07,'triangle',.12,380]],cap:[[330,0,.08,'square',.07,16
  check:[[880,0,.1,'square',.06],[660,.12,.15,'square',.06]],castle:[[400,0,.06,'triangle',.13],[520,.09,.08,'triangle',.13]],no:[[170,0,.16,'sawtooth',.045,130]],star:[[880,0,.08,'sine',.13],[1320,.07,.18,'sine',.11]],
  promo:[[523,0,.1,'triangle',.13],[659,.08,.1,'triangle',.13],[784,.16,.1,'triangle',.13],[1047,.24,.32,'triangle',.14]],draw:[[523,0,.18,'triangle',.12],[523,.2,.3,'triangle',.1]],
  win:[[523,0,.14,'triangle',.15],[659,.13,.14,'triangle',.15],[784,.26,.14,'triangle',.15],[1047,.39,.55,'triangle',.16],[659,.39,.55,'sine',.07]],sad:[[392,0,.25,'triangle',.12],[370,.26,.25,'triangle',.12],[349,.52,.55,'triangle',.12,300]]};
-// iPhone and iPad only let a page start sound during a tap, and mute web sound with the ringer.
-// So the sound is switched on at every tap, and the page asks to play like a media app.
-function unlock(){if(S.sound===false)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}}
-for(const t of['pointerdown','touchend','click','keydown'])addEventListener(t,unlock,{capture:true,passive:true});
-addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
-function sfx(k){if(S.sound===false||!ac)return;try{if(ac.state!=='running')ac.resume().catch(()=>{});for(const x of SFX[k])tone(...x)}catch(e){}}
+// Sounds are rendered once into small WAV clips and played as media (<audio>), like a video.
+// iPad and iPhone mute Web Audio in Silent Mode, but media still plays, and this works in Chrome on iPad too.
+function wav(spec){const R=22050,len=Math.ceil(R*(Math.max(...spec.map(x=>x[1]+x[2]))+.06)),b=new Float32Array(len);
+  for(const[f,t0,d,type='sine',v=.15,f2]of spec){const s0=Math.floor(t0*R),n=Math.floor(d*R);let ph=0;for(let i=0;i<n&&s0+i<len;i++){const t=i/R,fr=f2?f*Math.pow(f2/f,t/d):f;ph+=fr/R;const x=ph%1,w=type==='square'?(x<.5?1:-1):type==='triangle'?1-4*Math.abs(x-.5):type==='sawtooth'?2*x-1:Math.sin(2*Math.PI*x);
+    const env=t<.012?v*Math.pow(t/.012,.5):v*Math.pow(.0001/v,(t-.012)/(d-.012));b[s0+i]+=w*env*1.6}}
+  let pk=0;for(const x of b)pk=Math.max(pk,Math.abs(x));const g=pk?(spec===SFX.no?.45:.8)/pk:1;for(let i=0;i<len;i++)b[i]*=g;
+  const buf=new ArrayBuffer(44+len*2),dv=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,R,true);dv.setUint32(28,R*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,b[i]))*32767,true);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+const CLIP={};let unlocked=false,lastErr='';
+function clips(k){if(!CLIP[k]){const url=wav(SFX[k]);CLIP[k]={i:0,url,els:[0,1,2].map(()=>{const a=new Audio(url);a.preload='auto';return a})}}return CLIP[k]}
+// iOS lets a page start an <audio> element only during a tap; one quiet play per element during the first tap unlocks it for later.
+function unlock(){if(S.sound===false||unlocked)return;unlocked=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  for(const k in SFX)for(const a of clips(k).els){a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(e=>{lastErr=e.name;a.muted=false;unlocked=false})}}
+for(const t of['touchend','click','keydown'])addEventListener(t,unlock,{capture:true,passive:true});
+function sfx(k){if(S.sound===false||!SFX[k])return;try{const c=clips(k),a=c.els[c.i++%3];a.muted=false;a.volume=1;a.currentTime=0;const p=a.play();if(p)p.catch(e=>{lastErr=e.name})}catch(e){lastErr=e.name}}
+// Sound check: open the game with #sound-test at the end of its address.
+function soundTest(){if(location.hash!=='#sound-test')return;let d=$('stest');if(!d){d=document.createElement('div');d.id='stest';document.body.append(d)}
+  const info=()=>{let ws='none';try{ws=typeof AudioContext!=='undefined'||typeof webkitAudioContext!=='undefined'?(ac?ac.state:'not started'):'not available'}catch(e){}
+    return[['Browser',navigator.userAgent],['Sound setting',S.sound===false?'off':'on'],['Media clips unlocked',unlocked?'yes':'not yet (tap the page once)'],['Audio session',navigator.audioSession?navigator.audioSession.type:'not supported'],['Web Audio',ws],['Last error',lastErr||'none']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')};
+  d.innerHTML=`<div class="card"><h2>Sound check</h2><p>Tap each button. Tell Claude which ones you hear.</p><div class="row"><button type="button" id="st1">1. Media sound</button><button type="button" id="st2">2. Web Audio sound</button></div><dl id="sti">${info()}</dl><button type="button" id="stx">Close</button></div>`;
+  $('st1').onclick=()=>{unlock();sfx('win');setTimeout(()=>$('sti').innerHTML=info(),600)};
+  $('st2').onclick=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(e=>lastErr=e.name);for(const x of SFX.win)tone(...x)}catch(e){lastErr=e.name}setTimeout(()=>$('sti').innerHTML=info(),600)};
+  $('stx').onclick=()=>{d.remove();history.replaceState(null,'',location.pathname+location.search)}}
+addEventListener('hashchange',soundTest);setTimeout(soundTest,0);
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function confetti(x,y,n=40,spread=1,cols=['#ffb300','#e0325c','#3a9d90','#2b59d9','#fffdf7','#4a1f4f']){if(calm())return;const d=devicePixelRatio||1;if(cv.width!==Math.round(innerWidth*d)||cv.height!==Math.round(innerHeight*d)){cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
   for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3*Math.min(spread,1.4),v=(3.5+Math.random()*6.5)*spread;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:4+Math.random()*4,c:cols[i%cols.length],life:70+Math.random()*50})}
