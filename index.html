@@ -337,7 +337,7 @@ const board=$('board');
 board.innerHTML=Array(64).fill('<button type="button" class="sq"></button>').join('');
 const cells=[...board.children];
 const idx=i=>flip?(i>>3)*8+7-(i&7):(7-(i>>3))*8+(i&7),cell=s=>cells[flip?(rk(s))*8+7-fl(s):(7-rk(s))*8+fl(s)];
-function draw(){requestAnimationFrame(()=>{if(fx){const f=fx;fx=null;runFx(f)}});
+function draw(){if(!drag)unghost();requestAnimationFrame(()=>{if(fx){const f=fx;fx=null;runFx(f)}});
   const chk=!pending&&inCheck(G)?king(G,G.t):-1;
   cells.forEach((c,i)=>{const s=idx(i),p=G.b[s],m=marks[s]||'',st=stars.includes(s);
     c.className='sq '+((fl(s)+rk(s))%2?'lt':'dk')+(s===sel?' sel':'')+(last&&(last.f===s||last.t===s)?' last':'')+(s===chk?' chk':'')+(m?' '+m:'')+(p&&side(p)===G.t&&!busy&&!over&&!solved?' own':'');
@@ -622,7 +622,7 @@ function play(m){const k=low(G.b[m.f]),n=NAME[k];apply(m);base();store();if(ende
 function reply(){if(S.mode!=='cpu')return;const m=cpuMove(G,S.level),k=low(G.b[m.f]),n=NAME[k],c=m.c;apply(m);busy=0;store();if(!ended(true))turnTalk(m.cs?['The computer castled.','Mudasobwa ikoze castling.']:[`The computer moved its ${n} to ${sq(m.t)}${c?` and captured your ${NAME[low(c)]}`:''}.`,`Mudasobwa yimuriye ${RN[k]} kuri ${sq(m.t)}${c?` irya ${yo(low(c))}`:''}.`]);draw()}
 function undo(){if(busy||pending||!hist.length)return;let h=hist.pop();if(S.mode==='cpu')while(h.f.split(' ')[1]!=='w'&&hist.length)h=hist.pop();G=parse(h.f);last=h.last;over=false;winBox=null;sel=-1;marks={};arrow=null;say(['OK, we went back.','Sawa, twasubiye inyuma.'],['Think again and try another move.','Ongera utekereze ugerageze indi ntambwe.']);store();base();draw()}
 function newGame(){clearTimeout(timer);G=parse(START);hist=[];reset();store();base();turnTalk(S.mode==='cpu'?['New game. You play White, so you go first.','Umukino mushya. Ukina n’umweru, ni wowe ubanza.']:pn('w')?[`New game. ${WN('w')} plays White and goes first.`,`Umukino mushya. ${RW('w')} afite umweru, ni we ubanza.`]:['New game. White goes first.','Umukino mushya. Umweru ni wo ubanza.']);draw()}
-function reset(){winBox=null;sel=-1;marks={};arrow=null;last=null;busy=0;over=false;pending=null;solved=false;stars=[];focusSq=12}
+function reset(){endDrag();winBox=null;sel=-1;marks={};arrow=null;last=null;busy=0;over=false;pending=null;solved=false;stars=[];focusSq=12}
 function open(mode){clearTimeout(timer);clearInterval(tick1);A=null;face('N');S.mode=mode;reset();flip=false;if(mode==='arrange')return arrStart();if(mode==='puzzle')return puzStart();if(mode==='learn')return lesson();
   const o=S.games[mode];if(!o)return newGame();G=parse(o.f);hist=o.h||[];last=o.last;base();save();
   if(!ended()){if(mode==='cpu'&&G.t==='b'){busy=1;say(['The computer is thinking…','Mudasobwa iratekereza…']);timer=setTimeout(reply,450)}else turnTalk(hist.length?['Welcome back. Your game is still here.','Murakaza neza. Umukino wawe uracyahari.']:['White goes first.','Umweru ni wo ubanza.'])}draw()}
@@ -659,12 +659,18 @@ function lessonHint(){if(busy||solved)return;const c=cur(),L=legal(G);let m;
   if(m){sel=m.f;show(m.f);arrow=[m.f,m.t];say([`Move the ${at(G,m.f)} to ${sq(m.t)}`,`Imurira ${rat(G.b,m.f)} kuri ${sq(m.t)}`],how(low(G.b[m.f])),'yes');draw()}}
 // ---- Touch, mouse and keyboard ----
 let drag=null,skip=false;
-board.addEventListener('pointerdown',e=>{const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button||S.mode==='arrange')return;drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}});
-addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
+// Only one drag image may exist. iPad Safari sometimes never reports the finger lifting,
+// so every way a touch can end, and every redraw, clears any left behind.
+const unghost=()=>{for(const g of document.querySelectorAll('.ghost'))g.remove();for(const c of document.querySelectorAll('.sq.lift'))c.classList.remove('lift')};
+const endDrag=()=>{drag=null;unghost()};
+board.addEventListener('pointerdown',e=>{if(drag)endDrag();const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button||S.mode==='arrange')return;
+  drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId};try{board.setPointerCapture(e.pointerId)}catch(x){}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;unghost();pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
   drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-62%)`});
-const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.g)return;dragged=true;d.g.remove();skip=true;setTimeout(()=>skip=false,60);cell(d.s).classList.remove('lift');if(e.type==='pointercancel')return;
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;endDrag();if(!d.g)return;dragged=true;skip=true;setTimeout(()=>skip=false,60);if(e.type!=='pointerup')return;
   const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.sq');if(!c||+c.dataset.s===d.s)return;go(d.s,+c.dataset.s)};
-addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);board.addEventListener('lostpointercapture',drop);
+addEventListener('blur',endDrag);document.addEventListener('visibilitychange',endDrag);addEventListener('touchend',e=>{if(!e.touches.length&&drag&&!drag.g)drag=null},{passive:true});
 board.addEventListener('click',e=>{const c=e.target.closest('.sq');if(c&&!skip){focusSq=+c.dataset.s;tap(focusSq)}});
 board.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const z=flip?-1:1,f=fl(focusSq)+d[0]*z,r=rk(focusSq)+d[1]*z;if(on(f,r)){cell(focusSq).tabIndex=-1;focusSq=r*8+f;cell(focusSq).tabIndex=0;cell(focusSq).focus()}});
 $('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==S.mode)open(b.dataset.m)};
