@@ -664,8 +664,8 @@ let drag=null,skip=false;
 const unghost=()=>{for(const g of document.querySelectorAll('.ghost'))g.remove();for(const c of document.querySelectorAll('.sq.lift'))c.classList.remove('lift')};
 const endDrag=()=>{drag=null;unghost()};
 board.addEventListener('pointerdown',e=>{if(drag)endDrag();const c=e.target.closest('.sq');skip=false;if(!c||!c.classList.contains('own')||pending||e.button||S.mode==='arrange')return;
-  drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId};try{board.setPointerCapture(e.pointerId)}catch(x){}});
-addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;unghost();pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
+  drag={s:+c.dataset.s,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;unghost();try{board.setPointerCapture(e.pointerId)}catch(x){}pick(drag.s);const w=cells[0].offsetWidth;drag.g=document.createElement('div');drag.g.className='ghost';drag.g.style.width=w+'px';drag.g.innerHTML=svg(G.b[drag.s]);document.body.append(drag.g);cell(drag.s).classList.add('lift')}
   drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-62%)`});
 const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;endDrag();if(!d.g)return;dragged=true;skip=true;setTimeout(()=>skip=false,60);if(e.type!=='pointerup')return;
   const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.sq');if(!c||+c.dataset.s===d.s)return;go(d.s,+c.dataset.s)};
